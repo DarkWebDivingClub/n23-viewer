@@ -33,16 +33,25 @@ const Blog: React.FC<Props> = ({ filter }: Props) => {
     );
   }
 
+  const sortedPosts = [...posts].sort((a, b) => b.published_at - a.published_at);
+  const [latest, ...rest] = sortedPosts;
+
   return (
     <Grid.Container gap={2}>
-      {!!posts.length &&
-        posts.map((post) => (
-          <Grid xs={12} sm={6} key={post.id}>
-            <Suspense fallback={<Loading />}>
-              <Item post={post} />
-            </Suspense>
-          </Grid>
-        ))}
+      {latest && (
+        <Grid xs={12} key={latest.id}>
+          <Suspense fallback={<Loading />}>
+            <Item post={latest} />
+          </Suspense>
+        </Grid>
+      )}
+      {rest.map((post) => (
+        <Grid xs={12} sm={6} key={post.id}>
+          <Suspense fallback={<Loading />}>
+            <Item post={post} />
+          </Suspense>
+        </Grid>
+      ))}
     </Grid.Container>
   );
 };
