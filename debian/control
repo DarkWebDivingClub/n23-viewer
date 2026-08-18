@@ -1,0 +1,13 @@
+Source: written
+Section: web
+Priority: optional
+Maintainer: Duke H3 <admin@dwdc.club>
+Build-Depends: debhelper-compat (= 13)
+
+Package: written
+Architecture: all
+Depends: nodejs (>= 18)
+Description: Nostr long-form content blog
+ A Next.js blog that renders NIP-23 long-form content events
+ from a Nostr relay. Multi-author, content-addressed media
+ via blossom protocol.

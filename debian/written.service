@@ -1,0 +1,16 @@
+[Unit]
+Description=Written Nostr Blog
+After=network.target
+
+[Service]
+Type=simple
+User=written
+Group=written
+WorkingDirectory=/opt/written
+EnvironmentFile=/etc/written/env
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

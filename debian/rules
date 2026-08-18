@@ -1,0 +1,18 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_clean:
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	mkdir -p debian/written/opt
+	tar xzf $(TARBALL) -C debian/written/opt
+	install -Dm644 debian/written.env \
+	  debian/written/etc/written/env
