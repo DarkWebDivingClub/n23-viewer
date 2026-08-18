@@ -1,11 +1,14 @@
 import { useGetPosts } from '@/hooks/useGetPosts';
-import { Grid, Loading } from '@nextui-org/react';
+import { Container, Grid, Loading, Spacer } from '@nextui-org/react';
 import { useAtomValue } from 'jotai';
 import React, { Suspense } from 'react';
 
 import { Filter } from '@/interfaces/nostr/filter';
 import { createRss } from '@/services/createRss';
 import { postsAtom } from '@/state/nostr';
+import Content from '@/components/Post/Content';
+import Info from '@/components/Post/Info';
+import Title from '@/components/Post/Title';
 import Item from './Item';
 
 type Props = {
@@ -37,22 +40,33 @@ const Blog: React.FC<Props> = ({ filter }: Props) => {
   const [latest, ...rest] = sortedPosts;
 
   return (
-    <Grid.Container gap={2}>
+    <>
       {latest && (
-        <Grid xs={12} key={latest.id}>
+        <Container>
+          <Title title={latest.title} image={latest.image} />
+          <Spacer y={1} />
           <Suspense fallback={<Loading />}>
-            <Item post={latest} />
+            <Info author={latest.author} date={latest.published_at} content={latest.content} id={latest.id} />
           </Suspense>
-        </Grid>
+          <Spacer y={2} />
+          <Content content={latest.content} aRefs={latest.aRefs} eRefs={latest.eRefs} pRefs={latest.pRefs} />
+        </Container>
       )}
-      {rest.map((post) => (
-        <Grid xs={12} sm={6} key={post.id}>
-          <Suspense fallback={<Loading />}>
-            <Item post={post} />
-          </Suspense>
-        </Grid>
-      ))}
-    </Grid.Container>
+      {rest.length > 0 && (
+        <>
+          <Spacer y={3} />
+          <Grid.Container gap={2}>
+            {rest.map((post) => (
+              <Grid xs={12} sm={6} key={post.id}>
+                <Suspense fallback={<Loading />}>
+                  <Item post={post} />
+                </Suspense>
+              </Grid>
+            ))}
+          </Grid.Container>
+        </>
+      )}
+    </>
   );
 };
 

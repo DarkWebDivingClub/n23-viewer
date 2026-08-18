@@ -1,11 +1,11 @@
-import { Inter } from 'next/font/google';
+import { DM_Mono } from 'next/font/google';
 import Head from 'next/head';
 
 import Blog from '@/components/Blog';
 import { defaultFilter } from '@/constants/defaultValues';
 import { Filter } from '@/interfaces/nostr/filter';
 
-const inter = Inter({ subsets: ['latin'] });
+const dmMono = DM_Mono({ weight: ['300', '400', '500'], subsets: ['latin'] });
 
 type Props = {
   embedded: boolean;
@@ -24,7 +24,7 @@ export default function Home({ filter = defaultFilter, embedded = false }: Props
         )}
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <main style={{ flex: 1 }}>
+      <main style={{ flex: 1 }} className={dmMono.className}>
         <Blog filter={filter} />
       </main>
     </>

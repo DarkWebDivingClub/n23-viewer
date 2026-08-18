@@ -41,7 +41,23 @@ const Content: React.FC<Props> = ({ content, pRefs, eRefs, aRefs }: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [output]);
 
-  return <Container css={{ overflowWrap: 'break-word' }}>{reactContent && <DoLink>{reactContent}</DoLink>}</Container>;
+  return (
+    <Container css={{
+      overflowWrap: 'break-word',
+      fontSize: '18px',
+      lineHeight: 1.8,
+      fontFamily: "'DM Mono', monospace",
+      '& p': { fontSize: '18px', lineHeight: 1.8, marginBottom: '1.2em' },
+      '& li': { fontSize: '18px', lineHeight: 1.8 },
+      '& h1': { fontSize: '2em', lineHeight: 1.3, marginTop: '1.5em', marginBottom: '0.5em' },
+      '& h2': { fontSize: '1.5em', lineHeight: 1.4, marginTop: '1.5em', marginBottom: '0.5em' },
+      '& h3': { fontSize: '1.25em', lineHeight: 1.4, marginTop: '1.3em', marginBottom: '0.4em' },
+      '& img': { maxWidth: '100%', height: 'auto' },
+      '& a': { fontSize: 'inherit' },
+    }}>
+      {reactContent && <DoLink>{reactContent}</DoLink>}
+    </Container>
+  );
 };
 
 export default Content;
