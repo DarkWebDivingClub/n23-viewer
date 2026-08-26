@@ -3,16 +3,13 @@ import { atom } from 'jotai';
 import { Filter } from '@/interfaces/nostr/filter';
 import { Post } from '@/interfaces/posts/post';
 import { getAuthors } from '@/services/getAuthors';
+import { relayConfigAtom } from '@/state/config';
 
-export const relaysAtom = atom<string[]>(() => {
-  const relay: string = process.env.NEXT_PUBLIC_RELAY || '';
-  const relays: string[] = relay.split(',');
-
-  if (relays.length) {
-    return relays;
-  } else {
-    return [];
-  }
+export const relaysAtom = atom<string[]>((get) => {
+  const relay = get(relayConfigAtom);
+  if (!relay) return [];
+  const relays = relay.split(',').filter(Boolean);
+  return relays;
 });
 
 export const postsAtom = atom<Post[]>([]);

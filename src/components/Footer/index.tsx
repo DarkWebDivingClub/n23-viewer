@@ -1,10 +1,16 @@
 import { Container, Link, Spacer } from '@nextui-org/react';
+import { useAtomValue } from 'jotai';
 import React from 'react';
 import { MdRssFeed } from 'react-icons/md';
+
+import { footerCopyrightAtom, rssEnabledAtom } from '@/state/config';
 
 type Props = {};
 
 const Footer: React.FC<Props> = (props: Props) => {
+  const footerCopyright = useAtomValue(footerCopyrightAtom);
+  const rssEnabled = useAtomValue(rssEnabledAtom);
+
   return (
     <>
       <Spacer y={2} />
@@ -15,9 +21,9 @@ const Footer: React.FC<Props> = (props: Props) => {
       />
       <Spacer y={1} />
       <Container css={{ d: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div>{process.env.NEXT_PUBLIC_FOOTER_COPYRIGHT}</div>
+        <div>{footerCopyright}</div>
 
-        {process.env.NEXT_PUBLIC_RSS === 'true' && (
+        {rssEnabled && (
           <Link href="/feed" target={'_blank'}>
             <MdRssFeed color="#ee802f" size="30px" />
           </Link>

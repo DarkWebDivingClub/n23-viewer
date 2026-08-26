@@ -1,5 +1,5 @@
 export const getAuthors = async () => {
-  const endpoint = `${process.env.NEXT_PUBLIC_URL}/api/authors`;
+  const endpoint = `/api/authors`;
 
   const options = {
     method: 'GET',

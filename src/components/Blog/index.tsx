@@ -5,6 +5,7 @@ import React, { Suspense } from 'react';
 
 import { Filter } from '@/interfaces/nostr/filter';
 import { createRss } from '@/services/createRss';
+import { rssEnabledAtom } from '@/state/config';
 import { postsAtom } from '@/state/nostr';
 import Content from '@/components/Post/Content';
 import Info from '@/components/Post/Info';
@@ -17,12 +18,13 @@ type Props = {
 
 const Blog: React.FC<Props> = ({ filter }: Props) => {
   const posts = useAtomValue(postsAtom);
+  const rssEnabled = useAtomValue(rssEnabledAtom);
 
   const savePosts = async () => {
     await createRss(posts);
   };
 
-  if (process.env.NEXT_PUBLIC_RSS === 'true' && posts.length && !filter.type) {
+  if (rssEnabled && posts.length && !filter.type) {
     savePosts();
   }
 

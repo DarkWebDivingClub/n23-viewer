@@ -25,7 +25,7 @@ const Login: React.FC<Props> = (props: Props) => {
     const response = await signIn('secret', {
       redirect: false,
       key: data.key,
-      callbackUrl: `${process.env.NEXT_PUBLIC_URL}/user`,
+      callbackUrl: `/user`,
     });
 
     if (response?.error) {
@@ -48,7 +48,7 @@ const Login: React.FC<Props> = (props: Props) => {
       const response = await signIn('extension', {
         redirect: false,
         key: pk,
-        callbackUrl: `${process.env.NEXT_PUBLIC_URL}/user`,
+        callbackUrl: `/user`,
       });
 
       if (response?.error) {

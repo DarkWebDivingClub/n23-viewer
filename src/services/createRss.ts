@@ -1,7 +1,7 @@
 import { Post } from '@/interfaces/posts/post';
 
 export const createRss = async (posts: Post[]) => {
-  const endpoint = `${process.env.NEXT_PUBLIC_URL}/api/rss`;
+  const endpoint = `/api/rss`;
 
   const options = {
     method: 'POST',

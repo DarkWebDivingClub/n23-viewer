@@ -4,12 +4,13 @@ import { useAtomValue } from 'jotai';
 import React from 'react';
 import { useProfile } from 'nostr-react';
 
+import { adminPubkeyAtom } from '@/state/config';
 import { postsAtom } from '@/state/nostr';
 
 type Props = {};
 
 const Sidebar: React.FC<Props> = (props: Props) => {
-  const adminPubkey = process.env.NEXT_PUBLIC_ADMIN || '';
+  const adminPubkey = useAtomValue(adminPubkeyAtom);
   const { data: userData } = useProfile({ pubkey: adminPubkey });
   const posts = useAtomValue(postsAtom);
 

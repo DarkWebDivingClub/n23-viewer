@@ -151,7 +151,7 @@ export const useUpdateContent = ({ output, setOutput, aRefs, eRefs, pRefs }: Pro
 
             replaced = replaced.replace(
               search,
-              `>>[${title.length ? title[0][1] : ''}](${process.env.NEXT_PUBLIC_URL}/post/${
+              `>>[${title.length ? title[0][1] : ''}](/post/${
                 custom[2]
               })\n>>\n>>\n>>[${nip19.naddrEncode({
                 identifier: custom[2],
