@@ -1,4 +1,4 @@
-written (0.1.0) bookworm; urgency=low
+written (0.1.0) resolute; urgency=low
 
   * Initial packaging for n23.dwdc.club deployment.
   * Standalone Next.js output with /article/[id] route.
