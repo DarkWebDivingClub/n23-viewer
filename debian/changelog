@@ -1,3 +1,9 @@
+written (0.1.1) resolute; urgency=medium
+
+  * Add sysusers.d file to create written system user on install.
+
+ -- Duke H3 <admin@dwdc.club>  Tue, 26 Aug 2026 18:30:00 +0000
+
 written (0.1.0) resolute; urgency=low
 
   * Initial packaging for n23.dwdc.club deployment.

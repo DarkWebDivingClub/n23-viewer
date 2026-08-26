@@ -16,3 +16,5 @@ override_dh_auto_install:
 	tar xzf $(TARBALL) -C debian/written/opt
 	install -Dm644 debian/written.env \
 	  debian/written/etc/written/env
+	install -Dm644 debian/written.sysusers \
+	  debian/written/usr/lib/sysusers.d/written.conf
