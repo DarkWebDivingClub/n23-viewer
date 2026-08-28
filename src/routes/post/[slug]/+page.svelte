@@ -67,8 +67,7 @@
 
 	.hero img {
 		width: 100%;
-		max-height: 400px;
-		object-fit: cover;
+		height: auto;
 		border-radius: 6px;
 		margin-bottom: 1.5rem;
 	}
@@ -133,6 +132,13 @@
 
 	.content :global(a) {
 		color: var(--link);
+	}
+
+	.content :global(img) {
+		max-width: 100%;
+		height: auto;
+		border-radius: 4px;
+		margin: 1em 0;
 	}
 
 	.content :global(ul),

@@ -14,7 +14,7 @@ export const load: PageServerLoad = async ({ params }) => {
 
 	const profiles = await fetchProfiles(config.relay, [post.pubkey]);
 	const profile = profiles.get(post.pubkey);
-	const html = await renderMarkdown(post.content);
+	const html = await renderMarkdown(post.content, post.title);
 
 	return {
 		post,
