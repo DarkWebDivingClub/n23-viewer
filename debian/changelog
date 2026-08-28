@@ -1,3 +1,10 @@
+n23-viewer (0.3.2) resolute; urgency=medium
+
+  * Fix double headline on article pages.
+  * Fix hero image cropping.
+
+ -- Duke H3 <admin@dwdc.club>  Thu, 28 Aug 2026 17:40:00 +0000
+
 n23-viewer (0.3.1) resolute; urgency=medium
 
   * Bundle SSR dependencies for standalone deployment.
