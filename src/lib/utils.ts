@@ -1,0 +1,14 @@
+export function formatDate(timestamp: number): string {
+	const date = new Date(timestamp * 1000);
+	return date.toLocaleDateString('en-US', {
+		month: 'short',
+		day: 'numeric',
+		year: 'numeric'
+	});
+}
+
+export function readingTime(content: string): string {
+	const words = content.trim().split(/\s+/).length;
+	const minutes = Math.ceil(words / 200);
+	return `${minutes} min read`;
+}

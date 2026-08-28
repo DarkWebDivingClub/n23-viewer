@@ -8,7 +8,7 @@ User=n23-viewer
 Group=n23-viewer
 WorkingDirectory=/opt/n23-viewer
 EnvironmentFile=/etc/n23-viewer/env
-ExecStart=/usr/bin/node server.js
+ExecStart=/usr/bin/node index.js
 Restart=on-failure
 RestartSec=5
 

@@ -1,3 +1,14 @@
+n23-viewer (0.3.0) resolute; urgency=medium
+
+  * Rewrite from Next.js to SvelteKit 2.
+  * Viewer-only scope: remove auth, editor, NextAuth/NIP-07 login.
+  * Server-side rendered with Node adapter for standalone deployment.
+  * New env var names: RELAY_URL, ADMIN_PUBKEY, SITE_NAME, SITE_URL,
+    FOOTER_COPYRIGHT, RSS_ENABLED, HIDE_SIDEBAR, AUTHOR_PUBKEY_N.
+  * ExecStart changed from server.js to index.js.
+
+ -- Duke H3 <admin@dwdc.club>  Thu, 28 Aug 2026 16:00:00 +0000
+
 n23-viewer (0.2.0) resolute; urgency=medium
 
   * Rename project from Written to n23-viewer.

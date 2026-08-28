@@ -1,0 +1,155 @@
+<script lang="ts">
+	import { formatDate, readingTime } from '$lib/utils.js';
+
+	let { data } = $props();
+
+	const authorName = $derived(
+		data.profile?.displayName || data.profile?.name || data.post.pubkey.slice(0, 12) + '...'
+	);
+</script>
+
+<svelte:head>
+	<title>{data.post.title} — {data.config.siteName}</title>
+	<meta name="description" content={data.post.summary} />
+	<meta property="og:title" content={data.post.title} />
+	<meta property="og:description" content={data.post.summary} />
+	{#if data.post.image}
+		<meta property="og:image" content={data.post.image} />
+	{/if}
+</svelte:head>
+
+<article>
+	{#if data.post.image}
+		<div class="hero">
+			<img src={data.post.image} alt={data.post.title} />
+		</div>
+	{/if}
+
+	<h1>{data.post.title}</h1>
+
+	<div class="meta">
+		{#if data.profile?.picture}
+			<a href="/author/{data.post.pubkey}">
+				<img src={data.profile.picture} alt={authorName} class="avatar" />
+			</a>
+		{/if}
+		<a href="/author/{data.post.pubkey}" class="author">{authorName}</a>
+		<span class="sep">·</span>
+		<time>{formatDate(data.post.publishedAt)}</time>
+		<span class="sep">·</span>
+		<span>{readingTime(data.post.content)}</span>
+	</div>
+
+	{#if data.post.tags.length > 0}
+		<div class="tags">
+			{#each data.post.tags as tag}
+				<a href="/tag/{tag}" class="tag">{tag}</a>
+			{/each}
+		</div>
+	{/if}
+
+	<div class="content">
+		{@html data.html}
+	</div>
+
+	{#if data.profile?.lud16}
+		<div class="lightning">
+			<a href="lightning:{data.profile.lud16}">⚡ Tip {authorName}</a>
+		</div>
+	{/if}
+</article>
+
+<style>
+	article {
+		max-width: 720px;
+		margin: 0 auto;
+	}
+
+	.hero img {
+		width: 100%;
+		max-height: 400px;
+		object-fit: cover;
+		border-radius: 6px;
+		margin-bottom: 1.5rem;
+	}
+
+	h1 {
+		font-size: 2rem;
+		margin-bottom: 1rem;
+	}
+
+	.meta {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.85rem;
+		color: var(--text-muted);
+		margin-bottom: 1rem;
+	}
+
+	.avatar {
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	.author {
+		color: var(--text-secondary);
+	}
+
+	.sep {
+		color: var(--text-muted);
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-bottom: 2rem;
+	}
+
+	.tag {
+		display: inline-block;
+		background: var(--tag-bg);
+		color: var(--tag-text);
+		padding: 0.15rem 0.6rem;
+		border-radius: 3px;
+		font-size: 0.8rem;
+		text-decoration: none;
+	}
+
+	.content {
+		line-height: 1.8;
+	}
+
+	.content :global(h2) {
+		margin-top: 2rem;
+	}
+
+	.content :global(h3) {
+		margin-top: 1.5rem;
+	}
+
+	.content :global(a) {
+		color: var(--link);
+	}
+
+	.content :global(ul),
+	.content :global(ol) {
+		padding-left: 1.5rem;
+		margin-bottom: 1em;
+	}
+
+	.content :global(li) {
+		margin-bottom: 0.25em;
+	}
+
+	.lightning {
+		margin-top: 2rem;
+		padding: 1rem;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		text-align: center;
+	}
+</style>

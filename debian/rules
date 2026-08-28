@@ -12,8 +12,8 @@ override_dh_auto_build:
 override_dh_auto_test:
 
 override_dh_auto_install:
-	mkdir -p debian/n23-viewer/opt
-	tar xzf $(TARBALL) -C debian/n23-viewer/opt
+	mkdir -p debian/n23-viewer/opt/n23-viewer
+	tar xzf $(TARBALL) -C debian/n23-viewer/opt/n23-viewer
 	install -Dm644 debian/n23-viewer.env \
 	  debian/n23-viewer/etc/n23-viewer/env
 	install -Dm644 debian/n23-viewer.sysusers \

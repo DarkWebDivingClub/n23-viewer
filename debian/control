@@ -8,6 +8,6 @@ Package: n23-viewer
 Architecture: all
 Depends: nodejs (>= 18)
 Description: n23 Nostr long-form content viewer
- A Next.js viewer that renders NIP-23 long-form content events
+ A SvelteKit viewer that renders NIP-23 long-form content events
  from a Nostr relay. Part of the n23 AI-enhanced decentralised
  blog publishing suite.
