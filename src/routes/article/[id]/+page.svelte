@@ -61,7 +61,7 @@
 
 <style>
 	article { max-width: 720px; margin: 0 auto; }
-	.hero img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 6px; margin-bottom: 1.5rem; }
+	.hero img { width: 100%; height: auto; border-radius: 6px; margin-bottom: 1.5rem; }
 	h1 { font-size: 2rem; margin-bottom: 1rem; }
 	.meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
 	.avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
