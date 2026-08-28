@@ -1,13 +1,13 @@
-Source: written
+Source: n23-viewer
 Section: web
 Priority: optional
 Maintainer: Duke H3 <admin@dwdc.club>
 Build-Depends: debhelper-compat (= 13)
 
-Package: written
+Package: n23-viewer
 Architecture: all
 Depends: nodejs (>= 18)
-Description: Nostr long-form content blog
- A Next.js blog that renders NIP-23 long-form content events
- from a Nostr relay. Multi-author, content-addressed media
- via blossom protocol.
+Description: n23 Nostr long-form content viewer
+ A Next.js viewer that renders NIP-23 long-form content events
+ from a Nostr relay. Part of the n23 AI-enhanced decentralised
+ blog publishing suite.

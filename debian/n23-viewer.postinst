@@ -2,7 +2,7 @@
 set -e
 
 if [ "$1" = "configure" ]; then
-    systemd-sysusers written.conf || true
+    systemd-sysusers n23-viewer.conf || true
 fi
 
 #DEBHELPER#

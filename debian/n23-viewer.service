@@ -1,13 +1,13 @@
 [Unit]
-Description=Written Nostr Blog
+Description=n23-viewer Nostr Blog
 After=network.target
 
 [Service]
 Type=simple
-User=written
-Group=written
-WorkingDirectory=/opt/written
-EnvironmentFile=/etc/written/env
+User=n23-viewer
+Group=n23-viewer
+WorkingDirectory=/opt/n23-viewer
+EnvironmentFile=/etc/n23-viewer/env
 ExecStart=/usr/bin/node server.js
 Restart=on-failure
 RestartSec=5

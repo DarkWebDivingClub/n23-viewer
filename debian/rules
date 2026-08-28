@@ -12,9 +12,9 @@ override_dh_auto_build:
 override_dh_auto_test:
 
 override_dh_auto_install:
-	mkdir -p debian/written/opt
-	tar xzf $(TARBALL) -C debian/written/opt
-	install -Dm644 debian/written.env \
-	  debian/written/etc/written/env
-	install -Dm644 debian/written.sysusers \
-	  debian/written/usr/lib/sysusers.d/written.conf
+	mkdir -p debian/n23-viewer/opt
+	tar xzf $(TARBALL) -C debian/n23-viewer/opt
+	install -Dm644 debian/n23-viewer.env \
+	  debian/n23-viewer/etc/n23-viewer/env
+	install -Dm644 debian/n23-viewer.sysusers \
+	  debian/n23-viewer/usr/lib/sysusers.d/n23-viewer.conf

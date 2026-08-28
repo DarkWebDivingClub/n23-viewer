@@ -20,8 +20,8 @@ export default function Home({ filter = defaultFilter, embedded = false }: Props
   return (
     <>
       <Head>
-        <title>Written</title>
-        <meta name="description" content="Written" />
+        <title>n23</title>
+        <meta name="description" content="n23" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {rssEnabled && (
           <link rel="alternate" type="application/rss+xml" title="RSS feed" href="/feed" />
