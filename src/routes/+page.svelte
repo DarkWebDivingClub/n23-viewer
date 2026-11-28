@@ -14,8 +14,6 @@
 </svelte:head>
 
 <div class="panel">
-	<h1 class="welcome">Welcome to {data.config.siteName}</h1>
-
 	<section>
 		<h2>Blogs</h2>
 		{#if data.blogs.length > 0}
@@ -63,11 +61,6 @@
 </div>
 
 <style>
-	.welcome {
-		font-size: 1.8rem;
-		margin-bottom: 2rem;
-	}
-
 	section {
 		margin-bottom: 2.5rem;
 	}
