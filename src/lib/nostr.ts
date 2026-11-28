@@ -21,24 +21,35 @@ async function getRelay(url: string): Promise<Relay> {
 	return relayInstance;
 }
 
+/** Close the shared relay connection (on server shutdown). */
+export function closeRelay(): void {
+	try {
+		relayInstance?.close();
+	} catch {
+		// already closed
+	}
+	relayInstance = null;
+}
+
 async function queryRelay(url: string, filter: Filter): Promise<Event[]> {
 	const relay = await getRelay(url);
 	return new Promise<Event[]>((resolve) => {
 		const events: Event[] = [];
+		// Timeout fallback; cleared on EOSE so it does not hold the process.
+		const timer = setTimeout(() => {
+			sub.close();
+			resolve(events);
+		}, 10000);
 		const sub = relay.subscribe([filter], {
 			onevent(event: Event) {
 				events.push(event);
 			},
 			oneose() {
+				clearTimeout(timer);
 				sub.close();
 				resolve(events);
 			}
 		});
-		// Timeout fallback
-		setTimeout(() => {
-			sub.close();
-			resolve(events);
-		}, 10000);
 	});
 }
 
