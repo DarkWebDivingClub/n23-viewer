@@ -1,6 +1,10 @@
 export interface SiteConfig {
 	relay: string;
 	siteName: string;
+	/** Front-page header text (SITE_WELCOME); default 'Welcome to <siteName>'. */
+	siteWelcome: string;
+	/** Optional smaller line under it (SITE_WELCOME_SUBTITLE). */
+	siteWelcomeSubtitle: string;
 	siteUrl: string;
 	rssEnabled: boolean;
 	hideSidebar: boolean;

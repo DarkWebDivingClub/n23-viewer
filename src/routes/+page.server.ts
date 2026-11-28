@@ -29,7 +29,11 @@ export const load: PageServerLoad = async () => {
 
 	// The welcome sits in the header, where a blog's headline goes on
 	// article pages.
-	const header: HeaderInfo = { title: `Welcome to ${config.siteName}`, href: '/' };
+	const header: HeaderInfo = {
+		title: config.siteWelcome,
+		subtitle: config.siteWelcomeSubtitle || undefined,
+		href: '/'
+	};
 
 	return {
 		header,
