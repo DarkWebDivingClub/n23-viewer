@@ -18,6 +18,7 @@ export function loadConfig(): SiteConfig {
 	return {
 		relay: process.env.RELAY_URL ?? 'wss://relay.damus.io',
 		siteName: process.env.SITE_NAME ?? 'n23',
+		siteTagline: process.env.SITE_TAGLINE ?? '',
 		siteUrl: process.env.SITE_URL ?? 'http://localhost:3000',
 		footerCopyright: process.env.FOOTER_COPYRIGHT ?? 'n23',
 		rssEnabled: process.env.RSS_ENABLED === 'true',

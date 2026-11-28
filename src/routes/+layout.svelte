@@ -6,7 +6,7 @@
 	let { data, children } = $props();
 </script>
 
-<Header siteName={data.config.siteName} />
+<Header siteName={data.config.siteName} tagline={data.config.siteTagline} />
 
 <main class="container">
 	{@render children()}
