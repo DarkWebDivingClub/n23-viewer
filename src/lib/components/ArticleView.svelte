@@ -38,17 +38,15 @@
 	<meta property="og:description" content={data.post.summary} />
 	{#if data.post.image}
 		<meta property="og:image" content={data.post.image} />
+		{#if data.post.cover?.alt}
+			<meta property="og:image:alt" content={data.post.cover.alt} />
+		{/if}
 	{/if}
 </svelte:head>
 
 <div class="layout" class:with-sidebar={!data.config.hideSidebar}>
-<article>
-	{#if data.post.image}
-		<div class="hero">
-			<img src={data.post.image} alt={data.post.title} />
-		</div>
-	{/if}
-
+<article class="panel">
+	<!-- Title, date, tags, then the cover (the `image` tag), then the author's text. -->
 	<h1>{data.post.title}</h1>
 
 	<div class="meta">
@@ -83,6 +81,15 @@
 		</div>
 	{/if}
 
+	{#if data.post.cover}
+		<figure class="cover">
+			<img src={data.post.cover.url} alt={data.post.cover.alt || data.post.title} />
+			{#if data.post.cover.caption}
+				<figcaption>{data.post.cover.caption}</figcaption>
+			{/if}
+		</figure>
+	{/if}
+
 	<div class="content" bind:this={contentEl}>
 		{@html data.html}
 	</div>
@@ -105,28 +112,43 @@
 </div>
 
 <style>
+	/* Article fills the frame; the sidebar has a fixed width and stays in
+	   view while scrolling. Below 900px the sidebar drops under the article. */
 	.layout {
 		display: grid;
-		gap: 2rem;
+		gap: clamp(1.5rem, 3vw, 3rem);
 		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
 	}
 
-	@media (min-width: 768px) {
+	@media (min-width: 900px) {
 		.with-sidebar {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+		}
+
+		.with-sidebar > :global(.sidebar) {
+			position: sticky;
+			top: 5.5rem;
 		}
 	}
 
-	article {
-		max-width: 720px;
-		margin: 0 auto;
+
+	.cover {
+		margin: 0 0 1.5rem;
 	}
 
-	.hero img {
+	.cover img {
+		display: block;
 		width: 100%;
 		height: auto;
-		border-radius: 6px;
-		margin-bottom: 1.5rem;
+		border-radius: 12px;
+	}
+
+	.cover figcaption {
+		font-size: 0.85rem;
+		color: var(--text-secondary);
+		margin-top: 0.5rem;
+		line-height: 1.5;
 	}
 
 	h1 {
@@ -174,7 +196,7 @@
 		background: var(--tag-bg);
 		color: var(--tag-text);
 		padding: 0.15rem 0.6rem;
-		border-radius: 3px;
+		border-radius: 6px;
 		font-size: 0.8rem;
 		text-decoration: none;
 	}
@@ -203,7 +225,7 @@
 		width: 100%;
 		aspect-ratio: 16 / 9;
 		background: #000;
-		border-radius: 4px;
+		border-radius: 10px;
 	}
 
 	.content :global(.magnet-status) {
@@ -222,7 +244,7 @@
 	.content :global(img) {
 		max-width: 100%;
 		height: auto;
-		border-radius: 4px;
+		border-radius: 10px;
 		margin: 1em 0;
 	}
 

@@ -14,7 +14,7 @@
 </script>
 
 <header>
-	<div class="header-inner">
+	<div class="header-inner frame">
 		<a href={header.href} class="brand">
 			<span class="name">{header.title}</span>
 			{#if header.subtitle}<span class="subtitle">{header.subtitle}</span>{/if}
@@ -35,9 +35,7 @@
 	}
 
 	.header-inner {
-		max-width: var(--max-width);
-		margin: 0 auto;
-		padding: 0.75rem 1rem;
+		padding: 0.75rem 0;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;

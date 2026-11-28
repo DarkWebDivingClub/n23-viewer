@@ -20,7 +20,7 @@
 	<a href={articleHref(post)} class="card-link">
 		{#if post.image}
 			<div class="image">
-				<img src={post.image} alt={post.title} />
+				<img src={post.image} alt={post.cover?.alt || post.title} />
 			</div>
 		{/if}
 		<div class="content">
@@ -54,7 +54,7 @@
 	article {
 		background: var(--card-bg);
 		border: 1px solid var(--border);
-		border-radius: 6px;
+		border-radius: 12px;
 		overflow: hidden;
 		transition: box-shadow 0.2s;
 	}

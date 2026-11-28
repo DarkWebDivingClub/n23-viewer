@@ -51,9 +51,7 @@
 	}
 
 	section {
-		border: 1px solid var(--border);
-		border-radius: 6px;
-		padding: 1rem;
+		padding: 1.25rem;
 	}
 
 	h3 {
