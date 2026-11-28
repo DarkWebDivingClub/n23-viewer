@@ -20,7 +20,7 @@
 	<a href={articleHref(post)} class="card-link">
 		{#if post.image}
 			<div class="image">
-				<img src={post.image} alt={post.title} />
+				<img src={post.image} alt={post.cover?.alt || post.title} />
 			</div>
 		{/if}
 		<div class="content">

@@ -21,23 +21,23 @@
 </svelte:head>
 
 <div class="panel">
-{#if data.blog.image}
-	<div class="banner"><img src={data.blog.image} alt="" /></div>
-{/if}
+	{#if data.blog.image}
+		<div class="banner"><img src={data.blog.image} alt="" /></div>
+	{/if}
 
-{#if data.blog.about}
-	<p class="about">{renderedAbout(data.blog.about)}</p>
-{/if}
+	{#if data.blog.about}
+		<p class="about">{renderedAbout(data.blog.about)}</p>
+	{/if}
 
-{#if data.posts.length > 0}
-	<div class="grid">
-		{#each data.posts as post (post.id)}
-			<PostCard {post} profile={data.profiles[post.pubkey]} />
-		{/each}
-	</div>
-{:else}
-	<p class="empty">No articles in this blog yet.</p>
-{/if}
+	{#if data.posts.length > 0}
+		<div class="grid">
+			{#each data.posts as post (post.id)}
+				<PostCard {post} profile={data.profiles[post.pubkey]} />
+			{/each}
+		</div>
+	{:else}
+		<p class="empty">No articles in this blog yet.</p>
+	{/if}
 </div>
 
 <style>

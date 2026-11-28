@@ -22,35 +22,35 @@
 </svelte:head>
 
 <div class="panel">
-<div class="author-page">
-	{#if data.profile}
-		<div class="profile">
-			{#if data.profile.picture}
-				<img src={data.profile.picture} alt={authorName} class="avatar" />
-			{/if}
-			<div>
-				<h1>{authorName}</h1>
-				{#if data.profile.about}
-					<p class="about">{data.profile.about}</p>
+	<div class="author-page">
+		{#if data.profile}
+			<div class="profile">
+				{#if data.profile.picture}
+					<img src={data.profile.picture} alt={authorName} class="avatar" />
 				{/if}
+				<div>
+					<h1>{authorName}</h1>
+					{#if data.profile.about}
+						<p class="about">{data.profile.about}</p>
+					{/if}
+				</div>
 			</div>
-		</div>
-	{:else}
-		<h1>{authorName}</h1>
-	{/if}
+		{:else}
+			<h1>{authorName}</h1>
+		{/if}
 
-	<h2 class="section-title">Posts</h2>
+		<h2 class="section-title">Posts</h2>
 
-	{#if data.posts.length > 0}
-		<div class="grid">
-			{#each data.posts as post}
-				<PostCard {post} profile={data.profile ?? undefined} blog={data.postBlogs[post.id]} />
-			{/each}
-		</div>
-	{:else}
-		<p class="empty">No posts from this author.</p>
-	{/if}
-</div>
+		{#if data.posts.length > 0}
+			<div class="grid">
+				{#each data.posts as post}
+					<PostCard {post} profile={data.profile ?? undefined} blog={data.postBlogs[post.id]} />
+				{/each}
+			</div>
+		{:else}
+			<p class="empty">No posts from this author.</p>
+		{/if}
+	</div>
 </div>
 
 <style>

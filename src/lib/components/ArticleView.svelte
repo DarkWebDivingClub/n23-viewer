@@ -38,6 +38,9 @@
 	<meta property="og:description" content={data.post.summary} />
 	{#if data.post.image}
 		<meta property="og:image" content={data.post.image} />
+		{#if data.post.cover?.alt}
+			<meta property="og:image:alt" content={data.post.cover.alt} />
+		{/if}
 	{/if}
 </svelte:head>
 
@@ -78,10 +81,13 @@
 		</div>
 	{/if}
 
-	{#if data.post.image}
-		<div class="hero">
-			<img src={data.post.image} alt={data.post.title} />
-		</div>
+	{#if data.post.cover}
+		<figure class="cover">
+			<img src={data.post.cover.url} alt={data.post.cover.alt || data.post.title} />
+			{#if data.post.cover.caption}
+				<figcaption>{data.post.cover.caption}</figcaption>
+			{/if}
+		</figure>
 	{/if}
 
 	<div class="content" bind:this={contentEl}>
@@ -127,11 +133,22 @@
 	}
 
 
-	.hero img {
+	.cover {
+		margin: 0 0 1.5rem;
+	}
+
+	.cover img {
+		display: block;
 		width: 100%;
 		height: auto;
 		border-radius: 12px;
-		margin-bottom: 1.5rem;
+	}
+
+	.cover figcaption {
+		font-size: 0.85rem;
+		color: var(--text-secondary);
+		margin-top: 0.5rem;
+		line-height: 1.5;
 	}
 
 	h1 {

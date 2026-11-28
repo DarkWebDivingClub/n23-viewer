@@ -3,9 +3,6 @@
 	--max-width: 1400px;
 	--gutter: 20px;
 	--sidebar-width: 300px;
-	/* Content panels; only visible when a page background is set (PAGE_BG). */
-	--panel-bg: rgba(255, 255, 255, 0.88);
-	--panel-shadow: 0 2px 4px rgba(16, 18, 30, 0.05), 0 18px 48px rgba(16, 18, 30, 0.12);
 
 	/* Light theme */
 	--bg: #ececee;
@@ -50,8 +47,6 @@
 	--tag-text: #999999;
 	--header-bg: #000000;
 	--code-bg: #111111;
-	--panel-bg: rgba(12, 12, 14, 0.82);
-	--panel-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 48px rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -135,7 +130,7 @@ hr {
 	margin-inline: auto;
 }
 
-/* Content sits on panels: black on a dark grey page (light theme: white on
+/* Content sits on panels: black on a near-black page (light theme: white on
    light grey), with rounded corners. */
 .panel,
 aside section {
@@ -146,19 +141,4 @@ aside section {
 
 .panel {
 	padding: clamp(1.25rem, 3vw, 2.5rem);
-}
-
-/* Optional page background (PAGE_BG): panels turn to frosted glass. */
-.page.has-bg {
-	background: var(--bg) var(--page-bg) center / cover fixed no-repeat;
-	min-height: 100vh;
-}
-
-.has-bg .panel,
-.has-bg aside section {
-	background: var(--panel-bg);
-	border-color: transparent;
-	-webkit-backdrop-filter: blur(16px) saturate(1.2);
-	backdrop-filter: blur(16px) saturate(1.2);
-	box-shadow: var(--panel-shadow);
 }

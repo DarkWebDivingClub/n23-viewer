@@ -12,11 +12,7 @@
 	);
 </script>
 
-<div
-	class="page"
-	class:has-bg={!!data.config.pageBg}
-	style:--page-bg={data.config.pageBg ? `url("${encodeURI(data.config.pageBg)}")` : undefined}
->
+<div class="page">
 	<Header {header} />
 
 	<main class="container frame">

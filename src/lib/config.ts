@@ -14,7 +14,6 @@ export function loadConfig(): SiteConfig {
 		siteUrl: process.env.SITE_URL ?? 'http://localhost:3000',
 		rssEnabled: process.env.RSS_ENABLED === 'true',
 		hideSidebar: process.env.HIDE_SIDEBAR === 'true',
-		pageBg: process.env.PAGE_BG ?? '',
 		authorPubkeys
 	};
 }
