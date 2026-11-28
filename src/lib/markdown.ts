@@ -4,10 +4,92 @@ import remarkRehype from 'remark-rehype';
 import rehypeRaw from 'rehype-raw';
 import rehypeStringify from 'rehype-stringify';
 
+// Minimal hast shapes; avoids a direct dependency on @types/hast.
+interface HastNode {
+	type: string;
+	tagName?: string;
+	properties?: Record<string, unknown>;
+	children?: HastNode[];
+	value?: string;
+}
+
+function isMagnet(src: unknown): src is string {
+	return typeof src === 'string' && src.toLowerCase().startsWith('magnet:?');
+}
+
+/**
+ * Turn `![caption](magnet:?...)` into a WebTorrent video placeholder:
+ *
+ *   <figure class="magnet-video" data-magnet="magnet:?...">
+ *     <video controls playsinline preload="none"></video>
+ *     <figcaption>caption</figcaption>
+ *   </figure>
+ *
+ * The browser-side player (src/lib/magnetVideo.ts) finds these and streams
+ * the torrent into the <video>. Clients without that code see a captioned,
+ * empty figure instead of a broken image.
+ */
+function rehypeMagnetVideo() {
+	function walk(node: HastNode) {
+		if (!node.children) return;
+		node.children = node.children.map((child) => {
+			if (child.type === 'element' && child.tagName === 'img' && isMagnet(child.properties?.src)) {
+				const magnet = child.properties!.src as string;
+				const caption = typeof child.properties?.alt === 'string' ? child.properties.alt : '';
+				const figure: HastNode = {
+					type: 'element',
+					tagName: 'figure',
+					properties: { className: ['magnet-video'], dataMagnet: magnet },
+					children: [
+						{
+							type: 'element',
+							tagName: 'video',
+							properties: { controls: true, playsInline: true, preload: 'none' },
+							children: []
+						}
+					]
+				};
+				if (caption) {
+					figure.children!.push({
+						type: 'element',
+						tagName: 'figcaption',
+						properties: {},
+						children: [{ type: 'text', value: caption }]
+					});
+				}
+				return figure;
+			}
+			walk(child);
+			return child;
+		});
+		// A lone magnet image is wrapped in <p>; a <figure> inside <p> is invalid
+		// HTML, so unwrap paragraphs whose only element child is the figure.
+		node.children = node.children.flatMap((child) => {
+			if (child.type === 'element' && child.tagName === 'p' && child.children) {
+				const elements = child.children.filter((c) => c.type === 'element');
+				const onlyWhitespaceText = child.children.every(
+					(c) => c.type !== 'text' || !(c.value ?? '').trim()
+				);
+				if (
+					elements.length === 1 &&
+					onlyWhitespaceText &&
+					elements[0].tagName === 'figure' &&
+					(elements[0].properties?.className as string[] | undefined)?.includes('magnet-video')
+				) {
+					return elements;
+				}
+			}
+			return [child];
+		});
+	}
+	return (tree: HastNode) => walk(tree);
+}
+
 const processor = unified()
 	.use(remarkParse)
 	.use(remarkRehype, { allowDangerousHtml: true })
 	.use(rehypeRaw)
+	.use(rehypeMagnetVideo)
 	.use(rehypeStringify);
 
 export async function renderMarkdown(content: string, title?: string): Promise<string> {

@@ -1,7 +1,16 @@
 <script lang="ts">
 	import { formatDate, readingTime } from '$lib/utils.js';
+	import { attachMagnetVideos } from '$lib/magnetVideo.js';
 
 	let { data } = $props();
+
+	let contentEl: HTMLElement | undefined = $state();
+
+	// Re-run when the article HTML changes (client-side navigation).
+	$effect(() => {
+		void data.html;
+		if (contentEl) return attachMagnetVideos(contentEl);
+	});
 
 	const authorName = $derived(
 		data.profile?.displayName || data.profile?.name || data.post.pubkey.slice(0, 12) + '...'
@@ -48,7 +57,7 @@
 		</div>
 	{/if}
 
-	<div class="content">
+	<div class="content" bind:this={contentEl}>
 		{@html data.html}
 	</div>
 
@@ -132,6 +141,30 @@
 
 	.content :global(a) {
 		color: var(--link);
+	}
+
+	.content :global(figure.magnet-video) {
+		margin: 1.5em 0;
+	}
+
+	.content :global(figure.magnet-video video) {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		background: #000;
+		border-radius: 4px;
+	}
+
+	.content :global(.magnet-status) {
+		font-size: 0.75rem;
+		color: var(--text-muted);
+		margin-top: 0.3rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.content :global(figure.magnet-video figcaption) {
+		font-size: 0.85rem;
+		color: var(--text-secondary);
+		margin-top: 0.2rem;
 	}
 
 	.content :global(img) {
