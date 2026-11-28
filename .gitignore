@@ -7,3 +7,16 @@ node_modules
 .env.*
 *.tar.gz
 *.tsbuildinfo
+
+# Debian build output (dpkg-buildpackage in the source tree)
+/debian/.debhelper/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars
+/debian/*.debhelper
+/debian/*.debhelper.log
+/debian/n23-viewer/
+/debian/written/
+/*.deb
+/*.buildinfo
+/*.changes
