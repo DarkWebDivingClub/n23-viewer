@@ -1,6 +1,6 @@
 import { Relay } from 'nostr-tools/relay';
 import type { Filter, Event } from 'nostr-tools';
-import type { Blog, BlogListing, Post, Profile } from './types.js';
+import type { Blog, BlogListing, Cover, Post, Profile } from './types.js';
 import { ARTICLE_KIND, BLOG_KIND, blogCoord } from './links.js';
 
 let relayInstance: Relay | null = null;
@@ -45,6 +45,32 @@ async function queryRelay(url: string, filter: Filter): Promise<Event[]> {
 const tagValue = (event: Event, name: string): string =>
 	event.tags.find((t) => t[0] === name)?.[1] ?? '';
 
+/** NIP-92 `imeta` entries ("key value") as a map; first value per key wins. */
+function parseImeta(tag: string[]): Record<string, string> {
+	const fields: Record<string, string> = {};
+	for (const entry of tag.slice(1)) {
+		const space = entry.indexOf(' ');
+		if (space <= 0) continue;
+		const key = entry.slice(0, space);
+		if (!(key in fields)) fields[key] = entry.slice(space + 1);
+	}
+	return fields;
+}
+
+/**
+ * The article cover: the `image` tag, described by an `imeta` tag whose
+ * `url` equals it exactly (as NIP-92 does for kind 0 picture/banner).
+ */
+function parseCover(event: Event): Cover | null {
+	const url = tagValue(event, 'image');
+	if (!url) return null;
+	const meta = event.tags
+		.filter((t) => t[0] === 'imeta')
+		.map(parseImeta)
+		.find((m) => m.url === url);
+	return { url, alt: meta?.alt ?? '', caption: meta?.caption ?? '' };
+}
+
 export function parsePost(event: Event): Post {
 	const publishedAt = parseInt(tagValue(event, 'published_at') || '0', 10) || event.created_at;
 	return {
@@ -60,7 +86,8 @@ export function parsePost(event: Event): Post {
 		createdAt: event.created_at,
 		blogRefs: event.tags
 			.filter((t) => t[0] === 'a' && t[1]?.startsWith(`${BLOG_KIND}:`))
-			.map((t) => t[1])
+			.map((t) => t[1]),
+		cover: parseCover(event)
 	};
 }
 

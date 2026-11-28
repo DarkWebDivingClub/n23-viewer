@@ -13,50 +13,52 @@
 	{/if}
 </svelte:head>
 
-<h1 class="welcome">Welcome to {data.config.siteName}</h1>
+<div class="panel">
+	<h1 class="welcome">Welcome to {data.config.siteName}</h1>
 
-<section>
-	<h2>Blogs</h2>
-	{#if data.blogs.length > 0}
-		<ul class="blogs">
-			{#each data.blogs as { blog, articleCount, latest } (blog.id)}
-				{@const owner = data.profiles[blog.pubkey]}
-				<li>
-					<a href={blogHref(blog)} class="blog">
-						{#if blog.image || owner?.picture}
-							<img src={blog.image || owner?.picture} alt="" class="blog-avatar" />
-						{/if}
-						<div class="blog-text">
-							<span class="blog-title">{blog.title}</span>
-							{#if blog.summary}
-								<span class="blog-summary">{blog.summary}</span>
+	<section>
+		<h2>Blogs</h2>
+		{#if data.blogs.length > 0}
+			<ul class="blogs">
+				{#each data.blogs as { blog, articleCount, latest } (blog.id)}
+					{@const owner = data.profiles[blog.pubkey]}
+					<li>
+						<a href={blogHref(blog)} class="blog">
+							{#if blog.image || owner?.picture}
+								<img src={blog.image || owner?.picture} alt="" class="blog-avatar" />
 							{/if}
-						</div>
-						<span class="blog-meta">
-							{articleCount} article{articleCount === 1 ? '' : 's'}
-							{#if latest}· latest {formatDate(latest)}{/if}
-						</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
-	{:else}
-		<p class="empty">No blogs yet.</p>
-	{/if}
-</section>
+							<div class="blog-text">
+								<span class="blog-title">{blog.title}</span>
+								{#if blog.summary}
+									<span class="blog-summary">{blog.summary}</span>
+								{/if}
+							</div>
+							<span class="blog-meta">
+								{articleCount} article{articleCount === 1 ? '' : 's'}
+								{#if latest}· latest {formatDate(latest)}{/if}
+							</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		{:else}
+			<p class="empty">No blogs yet.</p>
+		{/if}
+	</section>
 
-<section>
-	<h2>Latest articles</h2>
-	{#if data.posts.length > 0}
-		<div class="grid">
-			{#each data.posts as post (post.id)}
-				<PostCard {post} profile={data.profiles[post.pubkey]} blog={data.postBlogs[post.id]} />
-			{/each}
-		</div>
-	{:else}
-		<p class="empty">No articles yet.</p>
-	{/if}
-</section>
+	<section>
+		<h2>Latest articles</h2>
+		{#if data.posts.length > 0}
+			<div class="grid">
+				{#each data.posts as post (post.id)}
+					<PostCard {post} profile={data.profiles[post.pubkey]} blog={data.postBlogs[post.id]} />
+				{/each}
+			</div>
+		{:else}
+			<p class="empty">No articles yet.</p>
+		{/if}
+	</section>
+</div>
 
 <style>
 	.welcome {
@@ -87,7 +89,7 @@
 		gap: 1rem;
 		padding: 0.75rem 1rem;
 		border: 1px solid var(--border);
-		border-radius: 6px;
+		border-radius: 12px;
 		background: var(--card-bg);
 		color: inherit;
 		text-decoration: none;

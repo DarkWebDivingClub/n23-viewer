@@ -21,6 +21,16 @@ export interface Post {
 	createdAt: number;
 	/** Coordinates of blogs this article claims (`a` tags with kind 30026). */
 	blogRefs: string[];
+	/** Cover: the `image` tag plus a matching `imeta` (alt, caption). */
+	cover: Cover | null;
+}
+
+export interface Cover {
+	url: string;
+	/** Accessibility description (NIP-94 `alt`). */
+	alt: string;
+	/** Visible text shown with the cover (`caption`, n23 NIP-23 amendment). */
+	caption: string;
 }
 
 /** NIP-XX blog definition (kind 30026). */

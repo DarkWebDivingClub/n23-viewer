@@ -1,9 +1,14 @@
 :root {
 	--font-mono: 'DM Mono', monospace;
-	--max-width: 1440px;
+	--max-width: 1400px;
+	--gutter: 20px;
+	--sidebar-width: 300px;
 
 	/* Light theme */
-	--bg: #ffffff;
+	--bg: #ececee;
+	--panel: #ffffff;
+	--panel-border: #dcdce0;
+	--radius: 16px;
 	--bg-secondary: #f5f5f5;
 	--text: #333333;
 	--text-secondary: #555555;
@@ -23,7 +28,9 @@
 }
 
 [data-theme='dark'] {
-	--bg: #000000;
+	--bg: #010101;
+	--panel: #000000;
+	--panel-border: #26262a;
 	--bg-secondary: #111111;
 	--text: #b0b0b0;
 	--text-secondary: #a0a0a0;
@@ -115,4 +122,23 @@ hr {
 	border: none;
 	border-top: 1px solid var(--border);
 	margin: 2em 0;
+}
+
+/* Page frame: fluid, with a gutter, capped at --max-width. */
+.frame {
+	width: min(var(--max-width), calc(100% - 2 * var(--gutter)));
+	margin-inline: auto;
+}
+
+/* Content sits on panels: black on a near-black page (light theme: white on
+   light grey), with rounded corners. */
+.panel,
+aside section {
+	background: var(--panel);
+	border: 1px solid var(--panel-border);
+	border-radius: var(--radius);
+}
+
+.panel {
+	padding: clamp(1.25rem, 3vw, 2.5rem);
 }

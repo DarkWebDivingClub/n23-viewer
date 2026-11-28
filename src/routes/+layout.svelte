@@ -12,17 +12,16 @@
 	);
 </script>
 
-<Header {header} />
+<div class="page">
+	<Header {header} />
 
-<main class="container">
-	{@render children()}
-</main>
+	<main class="container frame">
+		{@render children()}
+	</main>
+</div>
 
 <style>
 	.container {
-		max-width: var(--max-width);
-		margin: 0 auto;
-		padding: 2rem 1rem;
-		min-height: calc(100vh - 120px);
+		padding: clamp(1.25rem, 3vw, 2.5rem) 0 4rem;
 	}
 </style>
