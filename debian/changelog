@@ -1,3 +1,11 @@
+n23-viewer (0.5.2) resolute; urgency=medium
+
+  * Article lists: one row per article with a small uncropped thumbnail.
+  * Author and blog names are links everywhere; blog pages show their
+    authors.
+
+ -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 16:55:24 +0400
+
 n23-viewer (0.5.1) resolute; urgency=medium
 
   * nostr: links in articles open in the viewer.
