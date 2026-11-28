@@ -1,3 +1,9 @@
+n23-viewer (0.5.3) resolute; urgency=medium
+
+  * Header: the site name always links home; the blog name follows it.
+
+ -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 17:05:38 +0400
+
 n23-viewer (0.5.2) resolute; urgency=medium
 
   * Article lists: one row per article with a small uncropped thumbnail.
