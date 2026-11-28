@@ -1,3 +1,12 @@
+n23-viewer (0.5.0) resolute; urgency=medium
+
+  * Fluid layout: article fills the frame, fixed 300px sidebar, black
+    rounded panels on a near-black page.
+  * Article page: title, date, tags, cover, text; cover alt and caption
+    from a matching imeta tag.
+
+ -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 15:01:08 +0400
+
 n23-viewer (0.4.0) resolute; urgency=medium
 
   * Blogs (kind 30026): blog header, front page lists blogs then latest
