@@ -43,14 +43,8 @@
 
 <div class="layout" class:with-sidebar={!data.config.hideSidebar}>
 <article class="panel">
-	<!-- Title, then the cover (the `image` tag), then the author's text. -->
+	<!-- Title, date, tags, then the cover (the `image` tag), then the author's text. -->
 	<h1>{data.post.title}</h1>
-
-	{#if data.post.image}
-		<div class="hero">
-			<img src={data.post.image} alt={data.post.title} />
-		</div>
-	{/if}
 
 	<div class="meta">
 		<!-- Author and tags live in the sidebar; show them here only without it. -->
@@ -81,6 +75,12 @@
 			{#each data.post.tags as tag}
 				<span class="tag">{tag}</span>
 			{/each}
+		</div>
+	{/if}
+
+	{#if data.post.image}
+		<div class="hero">
+			<img src={data.post.image} alt={data.post.title} />
 		</div>
 	{/if}
 
