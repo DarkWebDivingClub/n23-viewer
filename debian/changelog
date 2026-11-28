@@ -1,3 +1,10 @@
+n23-viewer (0.5.6) resolute; urgency=medium
+
+  * Front page: the welcome sits in the header where a blog headline
+    goes.
+
+ -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 17:35:40 +0400
+
 n23-viewer (0.5.5) resolute; urgency=medium
 
   * Header: site name in the top-left corner; blog headline aligned with
