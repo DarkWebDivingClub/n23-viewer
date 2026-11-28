@@ -7,6 +7,8 @@ n23-viewer (0.4.0) resolute; urgency=medium
   * Markdown is sanitized and raw HTML is no longer rendered (NIP-23).
   * ADMIN_PUBKEY and SITE_TAGLINE removed; AUTHOR_PUBKEY_n is an
     optional filter.
+  * Copyright footer and FOOTER_COPYRIGHT removed; articles belong to
+    their authors.
 
  -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 12:54:04 +0400
 
