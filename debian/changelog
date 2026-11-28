@@ -1,3 +1,10 @@
+n23-viewer (0.5.7) resolute; urgency=medium
+
+  * Configurable front-page welcome (SITE_WELCOME,
+    SITE_WELCOME_SUBTITLE).
+
+ -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 17:38:30 +0400
+
 n23-viewer (0.5.6) resolute; urgency=medium
 
   * Front page: the welcome sits in the header where a blog headline
