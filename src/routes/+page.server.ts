@@ -7,6 +7,7 @@ import {
 	listBlogs,
 	resolvePostBlogs
 } from '$lib/nostr.js';
+import type { HeaderInfo } from '$lib/types.js';
 import type { PageServerLoad } from './$types.js';
 
 // Front page: "Welcome to n23", every blog, then the latest articles.
@@ -26,7 +27,12 @@ export const load: PageServerLoad = async () => {
 		...posts.map((p) => p.pubkey)
 	]);
 
+	// The welcome sits in the header, where a blog's headline goes on
+	// article pages.
+	const header: HeaderInfo = { title: `Welcome to ${config.siteName}`, href: '/' };
+
 	return {
+		header,
 		blogs: listBlogs(blogs, postsByBlog),
 		posts,
 		postBlogs,
