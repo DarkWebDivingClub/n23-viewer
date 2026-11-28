@@ -14,7 +14,7 @@ export const GET: RequestHandler = async () => {
 
 	const feed = new Feed({
 		title: `${config.siteName} | RSS Feed`,
-		description: `Posts from ${config.siteName}`,
+		description: config.siteTagline || `Posts from ${config.siteName}`,
 		id: config.siteUrl,
 		link: config.siteUrl,
 		copyright: `All rights reserved ${new Date().getFullYear()} ${config.siteName}`,

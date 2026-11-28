@@ -9,7 +9,10 @@
 </script>
 
 <svelte:head>
-	<title>{data.config.siteName}</title>
+	<title>{data.config.siteTagline ? `${data.config.siteName} — ${data.config.siteTagline}` : data.config.siteName}</title>
+	{#if data.config.siteTagline}
+		<meta name="description" content={data.config.siteTagline} />
+	{/if}
 	{#if data.config.rssEnabled}
 		<link rel="alternate" type="application/rss+xml" title="{data.config.siteName} RSS" href="/feed" />
 	{/if}

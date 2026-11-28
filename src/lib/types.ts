@@ -1,6 +1,7 @@
 export interface SiteConfig {
 	relay: string;
 	siteName: string;
+	siteTagline: string;
 	siteUrl: string;
 	footerCopyright: string;
 	rssEnabled: boolean;

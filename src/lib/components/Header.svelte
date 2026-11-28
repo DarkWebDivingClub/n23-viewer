@@ -1,5 +1,5 @@
 <script lang="ts">
-	let { siteName }: { siteName: string } = $props();
+	let { siteName, tagline = '' }: { siteName: string; tagline?: string } = $props();
 
 	let theme = $state('dark');
 
@@ -11,7 +11,10 @@
 
 <header>
 	<div class="header-inner">
-		<a href="/" class="brand">{siteName}</a>
+		<a href="/" class="brand">
+			<span class="name">{siteName}</span>
+			{#if tagline}<span class="tagline">{tagline}</span>{/if}
+		</a>
 		<button class="theme-toggle" onclick={toggleTheme} aria-label="Toggle theme">
 			{theme === 'dark' ? '☀' : '☾'}
 		</button>
@@ -37,10 +40,22 @@
 	}
 
 	.brand {
-		font-size: 1.2rem;
-		font-weight: 500;
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		column-gap: 0.75rem;
 		color: var(--text);
 		text-decoration: none;
+	}
+
+	.name {
+		font-size: 1.2rem;
+		font-weight: 500;
+	}
+
+	.tagline {
+		font-size: 0.9rem;
+		color: var(--text-muted);
 	}
 
 	.theme-toggle {
