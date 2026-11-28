@@ -12,3 +12,11 @@ export function readingTime(content: string): string {
 	const minutes = Math.ceil(words / 200);
 	return `${minutes} min read`;
 }
+
+/** Blog "about" text as plain text (Markdown markers stripped, no HTML). */
+export function renderedAbout(markdown: string): string {
+	return markdown
+		.replace(/^#+\s*/gm, '')
+		.replace(/[*_`]/g, '')
+		.trim();
+}

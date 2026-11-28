@@ -1,12 +1,19 @@
 <script lang="ts">
 	import '../app.css';
+	import { page } from '$app/state';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import type { HeaderInfo } from '$lib/types.js';
 
 	let { data, children } = $props();
+
+	// Pages may return `header`; otherwise the site name, linking home.
+	const header: HeaderInfo = $derived(
+		(page.data.header as HeaderInfo | undefined) ?? { title: data.config.siteName, href: '/' }
+	);
 </script>
 
-<Header siteName={data.config.siteName} tagline={data.config.siteTagline} />
+<Header {header} />
 
 <main class="container">
 	{@render children()}

@@ -1,6 +1,7 @@
 import { Feed } from 'feed';
 import { loadConfig } from '$lib/config.js';
 import { fetchPosts } from '$lib/nostr.js';
+import { articleHref } from '$lib/links.js';
 import type { RequestHandler } from './$types.js';
 
 export const GET: RequestHandler = async () => {
@@ -14,7 +15,7 @@ export const GET: RequestHandler = async () => {
 
 	const feed = new Feed({
 		title: `${config.siteName} | RSS Feed`,
-		description: config.siteTagline || `Posts from ${config.siteName}`,
+		description: `Posts from ${config.siteName}`,
 		id: config.siteUrl,
 		link: config.siteUrl,
 		copyright: `All rights reserved ${new Date().getFullYear()} ${config.siteName}`,
@@ -24,8 +25,8 @@ export const GET: RequestHandler = async () => {
 	for (const post of posts) {
 		feed.addItem({
 			title: post.title,
-			id: `${config.siteUrl}/post/${post.slug}`,
-			link: `${config.siteUrl}/post/${post.slug}`,
+			id: `${config.siteUrl}${articleHref(post)}`,
+			link: `${config.siteUrl}${articleHref(post)}`,
 			description: post.summary,
 			date: new Date(post.publishedAt * 1000)
 		});

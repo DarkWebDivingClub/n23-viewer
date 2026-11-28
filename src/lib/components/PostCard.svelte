@@ -1,10 +1,13 @@
 <script lang="ts">
-	import type { Post, Profile } from '$lib/types.js';
+	import type { Blog, Post, Profile } from '$lib/types.js';
 	import { formatDate } from '$lib/utils.js';
+	import { articleHref } from '$lib/links.js';
 
-	let { post, profile, featured = false }: {
+	// `blog`: the blog this article is a verified member of, if any.
+	let { post, profile, blog, featured = false }: {
 		post: Post;
 		profile?: Profile;
+		blog?: Blog;
 		featured?: boolean;
 	} = $props();
 
@@ -14,7 +17,7 @@
 </script>
 
 <article class:featured>
-	<a href="/post/{post.slug || post.id}" class="card-link">
+	<a href={articleHref(post)} class="card-link">
 		{#if post.image}
 			<div class="image">
 				<img src={post.image} alt={post.title} />
@@ -33,6 +36,9 @@
 					<img src={profile.picture} alt={authorName} class="avatar" />
 				{/if}
 				<span class="author">{authorName}</span>
+				{#if blog}
+					<span class="blog">in {blog.title}</span>
+				{/if}
 				<span class="date">{formatDate(post.publishedAt)}</span>
 			</div>
 		</div>
@@ -40,6 +46,11 @@
 </article>
 
 <style>
+	.blog {
+		color: var(--text-muted);
+		font-style: italic;
+	}
+
 	article {
 		background: var(--card-bg);
 		border: 1px solid var(--border);

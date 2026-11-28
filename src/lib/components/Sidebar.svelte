@@ -1,59 +1,44 @@
 <script lang="ts">
 	import type { Post, Profile } from '$lib/types.js';
 	import { formatDate } from '$lib/utils.js';
+	import { articleHref, authorHref } from '$lib/links.js';
 
-	// authorPubkey: whose bio heads the sidebar (the site admin on the home
-	// page, the article's author on article pages). currentId highlights the
-	// article being read in the recent-posts list.
-	let { posts, profiles, allTags, authorPubkey, currentId = '' }: {
+	// The author's bio and their recent articles; `currentSlug` is highlighted.
+	let { pubkey, profile, posts, currentSlug = '' }: {
+		pubkey: string;
+		profile?: Profile | null;
 		posts: Post[];
-		profiles: Record<string, Profile>;
-		allTags: string[];
-		authorPubkey: string;
-		currentId?: string;
+		currentSlug?: string;
 	} = $props();
 
-	const adminProfile = $derived(profiles[authorPubkey]);
+	const name = $derived(profile?.displayName || profile?.name || pubkey.slice(0, 12) + '…');
 	const recentPosts = $derived(posts.slice(0, 5));
 </script>
 
 <aside class="sidebar">
-	{#if adminProfile}
-		<section class="bio">
-			<a href="/author/{authorPubkey}" class="bio-link">
-				{#if adminProfile.picture}
-					<img src={adminProfile.picture} alt={adminProfile.displayName || adminProfile.name} class="bio-avatar" />
-				{/if}
-				<h3>{adminProfile.displayName || adminProfile.name}</h3>
-			</a>
-			{#if adminProfile.about}
-				<p class="bio-text">{adminProfile.about}</p>
+	<section class="bio">
+		<a href={authorHref(pubkey)} class="bio-link">
+			{#if profile?.picture}
+				<img src={profile.picture} alt={name} class="bio-avatar" />
 			{/if}
-		</section>
-	{/if}
+			<h3>{name}</h3>
+		</a>
+		{#if profile?.about}
+			<p class="bio-text">{profile.about}</p>
+		{/if}
+	</section>
 
 	{#if recentPosts.length > 0}
 		<section>
 			<h4>Recent posts</h4>
 			<ul class="post-list">
-				{#each recentPosts as post}
-					<li class:current={post.id === currentId}>
-						<a href="/post/{post.slug || post.id}">{post.title}</a>
+				{#each recentPosts as post (post.id)}
+					<li class:current={post.slug === currentSlug}>
+						<a href={articleHref(post)}>{post.title}</a>
 						<span class="date">{formatDate(post.publishedAt)}</span>
 					</li>
 				{/each}
 			</ul>
-		</section>
-	{/if}
-
-	{#if allTags.length > 0}
-		<section>
-			<h4>Tags</h4>
-			<div class="tags">
-				{#each allTags as tag}
-					<a href="/tag/{tag}" class="tag">{tag}</a>
-				{/each}
-			</div>
 		</section>
 	{/if}
 </aside>
@@ -80,6 +65,11 @@
 		font-size: 0.9rem;
 		margin-bottom: 0.75rem;
 		color: var(--text-secondary);
+	}
+
+	.bio-link {
+		color: inherit;
+		text-decoration: none;
 	}
 
 	.bio-avatar {
@@ -113,34 +103,8 @@
 		color: var(--text);
 	}
 
-	.bio-link {
-		color: inherit;
-		text-decoration: none;
-	}
-
 	.date {
 		font-size: 0.75rem;
 		color: var(--text-muted);
-	}
-
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-	}
-
-	.tag {
-		display: inline-block;
-		background: var(--tag-bg);
-		color: var(--tag-text);
-		padding: 0.15rem 0.6rem;
-		border-radius: 3px;
-		font-size: 0.8rem;
-		text-decoration: none;
-	}
-
-	.tag:hover {
-		text-decoration: none;
-		opacity: 0.8;
 	}
 </style>
