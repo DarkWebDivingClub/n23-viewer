@@ -63,47 +63,70 @@
 		box-shadow: var(--card-shadow);
 	}
 
+	/* One row per article, like the blog entries: a small thumbnail of
+	   the whole cover (no crop) next to the text. */
 	.card-link {
-		display: block;
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 0.75rem 1rem;
 		color: inherit;
 		text-decoration: none;
 	}
 
-	/* Whole picture at its own aspect ratio: covers often carry lettering
-	   near the edges, so cropping cuts the artwork. */
+	.card-link:hover {
+		text-decoration: none;
+	}
+
+	.image {
+		flex-shrink: 0;
+		width: 112px;
+	}
+
 	.image img {
 		display: block;
 		width: 100%;
 		height: auto;
+		border-radius: 8px;
 	}
 
 	.content {
-		padding: 1rem;
+		flex: 1;
+		min-width: 0;
 	}
 
 	h2 {
-		font-size: 1.2rem;
-		margin-bottom: 0.5rem;
-	}
-
-	.featured h2 {
-		font-size: 1.5rem;
+		font-size: 1rem;
+		margin-bottom: 0.2rem;
+		color: var(--text);
 	}
 
 	.summary {
 		color: var(--text-secondary);
-		font-size: 0.9rem;
-		margin-bottom: 0.75rem;
+		font-size: 0.85rem;
+		line-height: 1.5;
+		margin-bottom: 0.35rem;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	@media (max-width: 560px) {
+		.image {
+			width: 80px;
+		}
 	}
 
 	.tag {
 		display: inline-block;
 		background: var(--tag-bg);
 		color: var(--tag-text);
-		padding: 0.1rem 0.5rem;
-		border-radius: 3px;
-		font-size: 0.75rem;
-		margin-bottom: 0.5rem;
+		padding: 0 0.45rem;
+		border-radius: 6px;
+		font-size: 0.7rem;
+		margin-bottom: 0.25rem;
 	}
 
 	.meta {
@@ -115,8 +138,8 @@
 	}
 
 	.avatar {
-		width: 24px;
-		height: 24px;
+		width: 20px;
+		height: 20px;
 		border-radius: 50%;
 		object-fit: cover;
 	}

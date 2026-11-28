@@ -140,16 +140,11 @@
 		}
 	}
 
+	/* One article per row. */
 	.grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 1.5rem;
-	}
-
-	@media (min-width: 640px) {
-		.grid {
-			grid-template-columns: 1fr 1fr;
-		}
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
 	}
 
 	.empty {
