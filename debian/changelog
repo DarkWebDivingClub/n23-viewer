@@ -1,3 +1,10 @@
+n23-viewer (0.5.5) resolute; urgency=medium
+
+  * Header: site name in the top-left corner; blog headline aligned with
+    the content, no separator.
+
+ -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 17:26:51 +0400
+
 n23-viewer (0.5.4) resolute; urgency=medium
 
   * Header spans the full width: the site name sits in the top-left
