@@ -1,3 +1,15 @@
+n23-viewer (0.4.0) resolute; urgency=medium
+
+  * Blogs (kind 30026): blog header, front page lists blogs then latest
+    articles.
+  * URLs are NIP-19 only (npub, naddr, nevent); /post, /article, /author
+    and /tag removed.
+  * Markdown is sanitized and raw HTML is no longer rendered (NIP-23).
+  * ADMIN_PUBKEY and SITE_TAGLINE removed; AUTHOR_PUBKEY_n is an
+    optional filter.
+
+ -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 12:54:04 +0400
+
 n23-viewer (0.3.6) resolute; urgency=medium
 
   * Optional blog tagline via SITE_TAGLINE.
