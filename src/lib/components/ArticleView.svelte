@@ -43,13 +43,14 @@
 
 <div class="layout" class:with-sidebar={!data.config.hideSidebar}>
 <article class="panel">
+	<!-- Title, then the cover (the `image` tag), then the author's text. -->
+	<h1>{data.post.title}</h1>
+
 	{#if data.post.image}
 		<div class="hero">
 			<img src={data.post.image} alt={data.post.title} />
 		</div>
 	{/if}
-
-	<h1>{data.post.title}</h1>
 
 	<div class="meta">
 		<!-- Author and tags live in the sidebar; show them here only without it. -->
