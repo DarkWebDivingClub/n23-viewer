@@ -1,6 +1,6 @@
 <script lang="ts">
 	import PostCard from '$lib/components/PostCard.svelte';
-	import { blogHref } from '$lib/links.js';
+	import { authorHref, blogHref } from '$lib/links.js';
 	import { formatDate } from '$lib/utils.js';
 
 	let { data } = $props();
@@ -22,22 +22,24 @@
 			<ul class="blogs">
 				{#each data.blogs as { blog, articleCount, latest } (blog.id)}
 					{@const owner = data.profiles[blog.pubkey]}
-					<li>
-						<a href={blogHref(blog)} class="blog">
-							{#if blog.image || owner?.picture}
-								<img src={blog.image || owner?.picture} alt="" class="blog-avatar" />
+					{@const ownerName = owner?.displayName || owner?.name || blog.pubkey.slice(0, 12) + '…'}
+					<li class="blog">
+						{#if blog.image || owner?.picture}
+							<img src={blog.image || owner?.picture} alt="" class="blog-avatar" />
+						{/if}
+						<div class="blog-text">
+							<a href={blogHref(blog)} class="blog-title stretched">{blog.title}</a>
+							{#if blog.summary}
+								<span class="blog-summary">{blog.summary}</span>
 							{/if}
-							<div class="blog-text">
-								<span class="blog-title">{blog.title}</span>
-								{#if blog.summary}
-									<span class="blog-summary">{blog.summary}</span>
-								{/if}
-							</div>
-							<span class="blog-meta">
-								{articleCount} article{articleCount === 1 ? '' : 's'}
-								{#if latest}· latest {formatDate(latest)}{/if}
+							<span class="blog-by">
+								by <a href={authorHref(blog.pubkey)}>{ownerName}</a>{#if blog.authors.length > 1}&nbsp;and {blog.authors.length - 1} more{/if}
 							</span>
-						</a>
+						</div>
+						<span class="blog-meta">
+							{articleCount} article{articleCount === 1 ? '' : 's'}
+							{#if latest}· latest {formatDate(latest)}{/if}
+						</span>
 					</li>
 				{/each}
 			</ul>
@@ -84,6 +86,7 @@
 	}
 
 	.blog {
+		position: relative;
 		display: flex;
 		align-items: center;
 		gap: 1rem;
@@ -115,6 +118,32 @@
 		flex: 1;
 	}
 
+	.stretched {
+		text-decoration: none;
+	}
+
+	.stretched::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+
+	.blog-by {
+		font-size: 0.8rem;
+		color: var(--text-muted);
+	}
+
+	.blog-by a {
+		position: relative;
+		z-index: 2;
+		color: var(--text-secondary);
+	}
+
+	.blog-by a:hover {
+		color: var(--link);
+	}
+
 	.blog-title {
 		font-weight: 600;
 		color: var(--text);
@@ -140,16 +169,11 @@
 		}
 	}
 
+	/* One article per row. */
 	.grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 1.5rem;
-	}
-
-	@media (min-width: 640px) {
-		.grid {
-			grid-template-columns: 1fr 1fr;
-		}
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
 	}
 
 	.empty {

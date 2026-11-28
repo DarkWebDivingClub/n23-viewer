@@ -7,5 +7,5 @@ import { closeRelay } from '$lib/nostr.js';
 process.on('sveltekit:shutdown', (reason: string) => {
 	console.log(`[n23] shutdown (${reason}): closing relay connection`);
 	closeRelay();
-	setTimeout(() => process.exit(0), 200).unref();
+	setTimeout(() => process.exit(0), 200);
 });
