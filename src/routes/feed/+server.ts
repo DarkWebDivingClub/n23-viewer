@@ -18,7 +18,8 @@ export const GET: RequestHandler = async () => {
 		description: `Posts from ${config.siteName}`,
 		id: config.siteUrl,
 		link: config.siteUrl,
-		copyright: `All rights reserved ${new Date().getFullYear()} ${config.siteName}`,
+		// Articles belong to their authors; the site claims no copyright.
+		copyright: '',
 		generator: 'n23-viewer'
 	});
 
