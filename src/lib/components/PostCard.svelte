@@ -69,14 +69,12 @@
 		text-decoration: none;
 	}
 
+	/* Whole picture at its own aspect ratio: covers often carry lettering
+	   near the edges, so cropping cuts the artwork. */
 	.image img {
+		display: block;
 		width: 100%;
-		height: 200px;
-		object-fit: cover;
-	}
-
-	.featured .image img {
-		height: 300px;
+		height: auto;
 	}
 
 	.content {
