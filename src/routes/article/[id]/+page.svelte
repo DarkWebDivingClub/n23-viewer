@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { formatDate, readingTime } from '$lib/utils.js';
 	import { attachMagnetVideos } from '$lib/magnetVideo.js';
+	import Sidebar from '$lib/components/Sidebar.svelte';
 
 	let { data } = $props();
 
@@ -27,6 +28,7 @@
 	{/if}
 </svelte:head>
 
+<div class="layout" class:with-sidebar={!data.config.hideSidebar}>
 <article>
 	{#if data.post.image}
 		<div class="hero">
@@ -68,7 +70,30 @@
 	{/if}
 </article>
 
+	{#if !data.config.hideSidebar}
+		<Sidebar
+			posts={data.authorPosts}
+			profiles={data.authorProfiles}
+			allTags={data.authorTags}
+			authorPubkey={data.post.pubkey}
+			currentId={data.post.id}
+		/>
+	{/if}
+</div>
+
 <style>
+	.layout {
+		display: grid;
+		gap: 2rem;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	@media (min-width: 768px) {
+		.with-sidebar {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+		}
+	}
+
 	article { max-width: 720px; margin: 0 auto; }
 	.hero img { width: 100%; height: auto; border-radius: 6px; margin-bottom: 1.5rem; }
 	h1 { font-size: 2rem; margin-bottom: 1rem; }

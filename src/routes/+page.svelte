@@ -46,7 +46,7 @@
 			posts={data.posts}
 			profiles={data.profiles}
 			allTags={data.allTags}
-			adminPubkey={data.config.adminPubkey}
+			authorPubkey={data.config.adminPubkey}
 		/>
 	{/if}
 </div>

@@ -2,24 +2,30 @@
 	import type { Post, Profile } from '$lib/types.js';
 	import { formatDate } from '$lib/utils.js';
 
-	let { posts, profiles, allTags, adminPubkey }: {
+	// authorPubkey: whose bio heads the sidebar (the site admin on the home
+	// page, the article's author on article pages). currentId highlights the
+	// article being read in the recent-posts list.
+	let { posts, profiles, allTags, authorPubkey, currentId = '' }: {
 		posts: Post[];
 		profiles: Record<string, Profile>;
 		allTags: string[];
-		adminPubkey: string;
+		authorPubkey: string;
+		currentId?: string;
 	} = $props();
 
-	const adminProfile = $derived(profiles[adminPubkey]);
+	const adminProfile = $derived(profiles[authorPubkey]);
 	const recentPosts = $derived(posts.slice(0, 5));
 </script>
 
 <aside class="sidebar">
 	{#if adminProfile}
 		<section class="bio">
-			{#if adminProfile.picture}
-				<img src={adminProfile.picture} alt={adminProfile.displayName || adminProfile.name} class="bio-avatar" />
-			{/if}
-			<h3>{adminProfile.displayName || adminProfile.name}</h3>
+			<a href="/author/{authorPubkey}" class="bio-link">
+				{#if adminProfile.picture}
+					<img src={adminProfile.picture} alt={adminProfile.displayName || adminProfile.name} class="bio-avatar" />
+				{/if}
+				<h3>{adminProfile.displayName || adminProfile.name}</h3>
+			</a>
 			{#if adminProfile.about}
 				<p class="bio-text">{adminProfile.about}</p>
 			{/if}
@@ -31,7 +37,7 @@
 			<h4>Recent posts</h4>
 			<ul class="post-list">
 				{#each recentPosts as post}
-					<li>
+					<li class:current={post.id === currentId}>
 						<a href="/post/{post.slug || post.id}">{post.title}</a>
 						<span class="date">{formatDate(post.publishedAt)}</span>
 					</li>
@@ -100,6 +106,16 @@
 	.post-list a {
 		font-size: 0.85rem;
 		display: block;
+	}
+
+	.post-list li.current a {
+		font-weight: 600;
+		color: var(--text);
+	}
+
+	.bio-link {
+		color: inherit;
+		text-decoration: none;
 	}
 
 	.date {
