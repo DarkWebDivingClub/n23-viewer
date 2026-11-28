@@ -1,3 +1,10 @@
+n23-viewer (0.3.5) resolute; urgency=medium
+
+  * Article header no longer repeats the author and tags shown in the
+    sidebar.
+
+ -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 11:34:31 +0400
+
 n23-viewer (0.3.4) resolute; urgency=medium
 
   * Show the article's author, their recent posts and tags in a sidebar
