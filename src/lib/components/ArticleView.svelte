@@ -125,10 +125,6 @@
 		}
 	}
 
-	/* Text grows with the column, keeping lines readable. */
-	article {
-		font-size: clamp(17px, 0.8rem + 0.45vw, 22px);
-	}
 
 	.hero img {
 		width: 100%;
@@ -138,7 +134,7 @@
 	}
 
 	h1 {
-		font-size: clamp(1.8rem, 1.1rem + 2.2vw, 3.2rem);
+		font-size: 2rem;
 		margin-bottom: 1rem;
 	}
 
