@@ -8,6 +8,7 @@ n23-viewer (0.5.1) resolute; urgency=medium
   * Exit promptly on shutdown (close the relay connection).
   * GitHub-flavoured Markdown: tables, strikethrough, task lists,
     autolinks.
+  * Dates shown in UTC.
 
  -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 15:43:34 +0400
 
