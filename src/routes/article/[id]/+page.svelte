@@ -39,19 +39,22 @@
 	<h1>{data.post.title}</h1>
 
 	<div class="meta">
-		{#if data.profile?.picture}
-			<a href="/author/{data.post.pubkey}">
-				<img src={data.profile.picture} alt={authorName} class="avatar" />
-			</a>
+		<!-- Author and tags live in the sidebar; show them here only without it. -->
+		{#if data.config.hideSidebar}
+			{#if data.profile?.picture}
+				<a href="/author/{data.post.pubkey}">
+					<img src={data.profile.picture} alt={authorName} class="avatar" />
+				</a>
+			{/if}
+			<a href="/author/{data.post.pubkey}" class="author">{authorName}</a>
+			<span class="sep">·</span>
 		{/if}
-		<a href="/author/{data.post.pubkey}" class="author">{authorName}</a>
-		<span class="sep">·</span>
 		<time>{formatDate(data.post.publishedAt)}</time>
 		<span class="sep">·</span>
 		<span>{readingTime(data.post.content)}</span>
 	</div>
 
-	{#if data.post.tags.length > 0}
+	{#if data.config.hideSidebar && data.post.tags.length > 0}
 		<div class="tags">
 			{#each data.post.tags as tag}
 				<a href="/tag/{tag}" class="tag">{tag}</a>
