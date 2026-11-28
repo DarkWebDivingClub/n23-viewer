@@ -1,9 +1,12 @@
 export function formatDate(timestamp: number): string {
 	const date = new Date(timestamp * 1000);
+	// UTC, so the server-rendered date and the browser's agree and every
+	// reader sees the same date as published_at.
 	return date.toLocaleDateString('en-US', {
 		month: 'short',
 		day: 'numeric',
-		year: 'numeric'
+		year: 'numeric',
+		timeZone: 'UTC'
 	});
 }
 
