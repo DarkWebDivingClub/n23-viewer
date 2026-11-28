@@ -1,3 +1,13 @@
+n23-viewer (0.5.1) resolute; urgency=medium
+
+  * nostr: links in articles open in the viewer.
+  * Old /post/<slug> links redirect (301) to the article for configured
+    authors.
+  * SHUTDOWN_TIMEOUT=5 so restarts do not wait for idle connections.
+  * Remove leftover Next.js sources.
+
+ -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 15:43:34 +0400
+
 n23-viewer (0.5.0) resolute; urgency=medium
 
   * Fluid layout: article fills the frame, fixed 300px sidebar, black
