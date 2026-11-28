@@ -15,7 +15,7 @@
 </script>
 
 <header>
-	<div class="header-inner frame">
+	<div class="header-inner">
 		<div class="brand">
 			<a href="/" class="home">{siteName}</a>
 			{#if blog}
@@ -41,8 +41,10 @@
 		z-index: 100;
 	}
 
+	/* Full width: the site name sits in the top-left corner of the window,
+	   not indented to the content frame. */
 	.header-inner {
-		padding: 0.75rem 0;
+		padding: 0.75rem var(--gutter);
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
