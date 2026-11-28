@@ -1,3 +1,10 @@
+n23-viewer (0.5.4) resolute; urgency=medium
+
+  * Header spans the full width: the site name sits in the top-left
+    corner.
+
+ -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 17:16:05 +0400
+
 n23-viewer (0.5.3) resolute; urgency=medium
 
   * Header: the site name always links home; the blog name follows it.
