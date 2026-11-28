@@ -1,7 +1,7 @@
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
-import rehypeRaw from 'rehype-raw';
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
 
 // Minimal hast shapes; avoids a direct dependency on @types/hast.
@@ -85,10 +85,23 @@ function rehypeMagnetVideo() {
 	return (tree: HastNode) => walk(tree);
 }
 
+// NIP-23: clients "MUST NOT support adding HTML to Markdown". Raw HTML is
+// dropped (no allowDangerousHtml / rehype-raw), and rehype-sanitize (GitHub
+// schema) strips anything else unsafe, such as javascript: links. The only
+// addition is the magnet: protocol on <img src>, which rehypeMagnetVideo then
+// turns into a video figure after sanitizing.
+const schema = {
+	...defaultSchema,
+	protocols: {
+		...defaultSchema.protocols,
+		src: [...(defaultSchema.protocols?.src ?? []), 'magnet']
+	}
+};
+
 const processor = unified()
 	.use(remarkParse)
-	.use(remarkRehype, { allowDangerousHtml: true })
-	.use(rehypeRaw)
+	.use(remarkRehype)
+	.use(rehypeSanitize, schema)
 	.use(rehypeMagnetVideo)
 	.use(rehypeStringify);
 

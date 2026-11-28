@@ -8,11 +8,9 @@ export const GET: RequestHandler = async () => {
 	return json({
 		relay: config.relay,
 		siteName: config.siteName,
-		siteTagline: config.siteTagline,
 		footerCopyright: config.footerCopyright,
 		rssEnabled: config.rssEnabled,
 		hideSidebar: config.hideSidebar,
-		adminPubkey: config.adminPubkey,
 		siteUrl: config.siteUrl
 	}, {
 		headers: {

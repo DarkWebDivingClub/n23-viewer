@@ -1,5 +1,9 @@
 <script lang="ts">
-	let { siteName, tagline = '' }: { siteName: string; tagline?: string } = $props();
+	import type { HeaderInfo } from '$lib/types.js';
+
+	// Site name on the front page and author pages; a blog's title and
+	// summary on that blog and on its member articles.
+	let { header }: { header: HeaderInfo } = $props();
 
 	let theme = $state('dark');
 
@@ -11,9 +15,9 @@
 
 <header>
 	<div class="header-inner">
-		<a href="/" class="brand">
-			<span class="name">{siteName}</span>
-			{#if tagline}<span class="tagline">{tagline}</span>{/if}
+		<a href={header.href} class="brand">
+			<span class="name">{header.title}</span>
+			{#if header.subtitle}<span class="subtitle">{header.subtitle}</span>{/if}
 		</a>
 		<button class="theme-toggle" onclick={toggleTheme} aria-label="Toggle theme">
 			{theme === 'dark' ? '☀' : '☾'}
@@ -41,9 +45,7 @@
 
 	.brand {
 		display: flex;
-		align-items: baseline;
-		flex-wrap: wrap;
-		column-gap: 0.75rem;
+		flex-direction: column;
 		color: var(--text);
 		text-decoration: none;
 	}
@@ -53,8 +55,8 @@
 		font-weight: 500;
 	}
 
-	.tagline {
-		font-size: 0.9rem;
+	.subtitle {
+		font-size: 0.85rem;
 		color: var(--text-muted);
 	}
 

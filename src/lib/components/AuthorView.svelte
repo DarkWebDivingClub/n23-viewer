@@ -1,10 +1,19 @@
 <script lang="ts">
 	import PostCard from '$lib/components/PostCard.svelte';
+	import type { Blog, Post, Profile, SiteConfig } from '$lib/types.js';
 
-	let { data } = $props();
+	let { data }: {
+		data: {
+			config: SiteConfig;
+			pubkey: string;
+			profile: Profile | null;
+			posts: Post[];
+			postBlogs: Record<string, Blog>;
+		};
+	} = $props();
 
 	const authorName = $derived(
-		data.profile?.displayName || data.profile?.name || data.authorPubkey.slice(0, 12) + '...'
+		data.profile?.displayName || data.profile?.name || data.pubkey.slice(0, 12) + '...'
 	);
 </script>
 
@@ -34,7 +43,7 @@
 	{#if data.posts.length > 0}
 		<div class="grid">
 			{#each data.posts as post}
-				<PostCard post={post} profile={data.profile ?? undefined} />
+				<PostCard {post} profile={data.profile ?? undefined} blog={data.postBlogs[post.id]} />
 			{/each}
 		</div>
 	{:else}

@@ -2,8 +2,21 @@
 	import { formatDate, readingTime } from '$lib/utils.js';
 	import { attachMagnetVideos } from '$lib/magnetVideo.js';
 	import Sidebar from '$lib/components/Sidebar.svelte';
+	import { authorHref, pinnedHref } from '$lib/links.js';
+	import type { Blog, Post, Profile, SiteConfig } from '$lib/types.js';
 
-	let { data } = $props();
+	let { data }: {
+		data: {
+			config: SiteConfig;
+			post: Post;
+			html: string;
+			profile: Profile | null;
+			authorPosts: Post[];
+			blog: Blog | null;
+			pinned: boolean;
+			newerHref: string | null;
+		};
+	} = $props();
 
 	let contentEl: HTMLElement | undefined = $state();
 
@@ -19,7 +32,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.post.title} — {data.config.siteName}</title>
+	<title>{data.post.title} — {data.blog?.title ?? data.config.siteName}</title>
 	<meta name="description" content={data.post.summary} />
 	<meta property="og:title" content={data.post.title} />
 	<meta property="og:description" content={data.post.summary} />
@@ -42,22 +55,30 @@
 		<!-- Author and tags live in the sidebar; show them here only without it. -->
 		{#if data.config.hideSidebar}
 			{#if data.profile?.picture}
-				<a href="/author/{data.post.pubkey}">
+				<a href={authorHref(data.post.pubkey)}>
 					<img src={data.profile.picture} alt={authorName} class="avatar" />
 				</a>
 			{/if}
-			<a href="/author/{data.post.pubkey}" class="author">{authorName}</a>
+			<a href={authorHref(data.post.pubkey)} class="author">{authorName}</a>
 			<span class="sep">·</span>
 		{/if}
-		<time>{formatDate(data.post.publishedAt)}</time>
+		{#if data.pinned}
+			<a href={pinnedHref(data.post)} title="This exact version"><time>{formatDate(data.post.publishedAt)}</time></a>
+		{:else}
+			<time>{formatDate(data.post.publishedAt)}</time>
+		{/if}
+		{#if data.newerHref}
+			<span class="sep">·</span>
+			<a href={data.newerHref} class="newer">Newer version →</a>
+		{/if}
 		<span class="sep">·</span>
 		<span>{readingTime(data.post.content)}</span>
 	</div>
 
-	{#if data.config.hideSidebar && data.post.tags.length > 0}
+	{#if data.post.tags.length > 0}
 		<div class="tags">
 			{#each data.post.tags as tag}
-				<a href="/tag/{tag}" class="tag">{tag}</a>
+				<span class="tag">{tag}</span>
 			{/each}
 		</div>
 	{/if}
@@ -75,11 +96,10 @@
 
 	{#if !data.config.hideSidebar}
 		<Sidebar
+			pubkey={data.post.pubkey}
+			profile={data.profile}
 			posts={data.authorPosts}
-			profiles={data.authorProfiles}
-			allTags={data.authorTags}
-			authorPubkey={data.post.pubkey}
-			currentId={data.post.id}
+			currentSlug={data.post.slug}
 		/>
 	{/if}
 </div>
@@ -136,6 +156,10 @@
 
 	.sep {
 		color: var(--text-muted);
+	}
+
+	.newer {
+		font-weight: 600;
 	}
 
 	.tags {
