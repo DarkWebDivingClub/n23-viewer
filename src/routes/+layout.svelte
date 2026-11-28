@@ -6,14 +6,13 @@
 
 	let { data, children } = $props();
 
-	// Pages may return `header`; otherwise the site name, linking home.
-	const header: HeaderInfo = $derived(
-		(page.data.header as HeaderInfo | undefined) ?? { title: data.config.siteName, href: '/' }
-	);
+	// Blog pages and member articles return `header` (the blog); the site
+	// name is always shown and links home.
+	const blogHeader = $derived(page.data.header as HeaderInfo | undefined);
 </script>
 
 <div class="page">
-	<Header {header} />
+	<Header siteName={data.config.siteName} blog={blogHeader} />
 
 	<main class="container frame">
 		{@render children()}

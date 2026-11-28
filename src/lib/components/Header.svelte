@@ -1,9 +1,10 @@
 <script lang="ts">
 	import type { HeaderInfo } from '$lib/types.js';
 
-	// Site name on the front page and author pages; a blog's title and
-	// summary on that blog and on its member articles.
-	let { header }: { header: HeaderInfo } = $props();
+	// The site name always sits top left and links to the front page. On a
+	// blog page and on its member articles, the blog's title and summary
+	// follow it, linking to the blog.
+	let { siteName, blog }: { siteName: string; blog?: HeaderInfo } = $props();
 
 	let theme = $state('dark');
 
@@ -15,10 +16,16 @@
 
 <header>
 	<div class="header-inner frame">
-		<a href={header.href} class="brand">
-			<span class="name">{header.title}</span>
-			{#if header.subtitle}<span class="subtitle">{header.subtitle}</span>{/if}
-		</a>
+		<div class="brand">
+			<a href="/" class="home">{siteName}</a>
+			{#if blog}
+				<span class="divider" aria-hidden="true">/</span>
+				<a href={blog.href} class="blog">
+					<span class="name">{blog.title}</span>
+					{#if blog.subtitle}<span class="subtitle">{blog.subtitle}</span>{/if}
+				</a>
+			{/if}
+		</div>
 		<button class="theme-toggle" onclick={toggleTheme} aria-label="Toggle theme">
 			{theme === 'dark' ? '☀' : '☾'}
 		</button>
@@ -43,9 +50,42 @@
 
 	.brand {
 		display: flex;
-		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
+		min-width: 0;
+	}
+
+	.home {
+		font-size: 1.2rem;
+		font-weight: 500;
 		color: var(--text);
 		text-decoration: none;
+		flex-shrink: 0;
+	}
+
+	.divider {
+		color: var(--text-muted);
+		font-size: 1.2rem;
+	}
+
+	.blog {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		color: var(--text);
+		text-decoration: none;
+	}
+
+	@media (max-width: 560px) {
+		.subtitle {
+			display: none;
+		}
+	}
+
+	.home:hover,
+	.blog:hover {
+		text-decoration: none;
+		opacity: 0.85;
 	}
 
 	.name {
