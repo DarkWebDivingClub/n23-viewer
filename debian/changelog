@@ -1,3 +1,9 @@
+n23-viewer (0.3.3) resolute; urgency=medium
+
+  * Play WebTorrent magnet videos in articles (![caption](magnet:?...)).
+
+ -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 05:23:17 +0000
+
 n23-viewer (0.3.2) resolute; urgency=medium
 
   * Fix double headline on article pages.
