@@ -1,5 +1,6 @@
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
+import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
@@ -120,6 +121,8 @@ function rehypeNostrLinks() {
 
 const processor = unified()
 	.use(remarkParse)
+	// GitHub-flavoured Markdown: tables, strikethrough, task lists, autolinks.
+	.use(remarkGfm)
 	.use(remarkRehype)
 	.use(rehypeSanitize, schema)
 	.use(rehypeNostrLinks)

@@ -254,6 +254,30 @@
 		margin-bottom: 1em;
 	}
 
+	/* Tables scroll sideways inside the column instead of widening it. */
+	.content :global(table) {
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
+		border-collapse: collapse;
+		margin: 1.5em 0;
+		font-size: 0.85em;
+		line-height: 1.5;
+	}
+
+	.content :global(th),
+	.content :global(td) {
+		border: 1px solid var(--panel-border);
+		padding: 0.4em 0.75em;
+		text-align: left;
+		vertical-align: top;
+	}
+
+	.content :global(th) {
+		color: var(--strong);
+		background: var(--bg-secondary);
+	}
+
 	.content :global(li) {
 		margin-bottom: 0.25em;
 	}
