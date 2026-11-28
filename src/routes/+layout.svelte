@@ -2,7 +2,6 @@
 	import '../app.css';
 	import { page } from '$app/state';
 	import Header from '$lib/components/Header.svelte';
-	import Footer from '$lib/components/Footer.svelte';
 	import type { HeaderInfo } from '$lib/types.js';
 
 	let { data, children } = $props();
@@ -18,8 +17,6 @@
 <main class="container">
 	{@render children()}
 </main>
-
-<Footer copyright={data.config.footerCopyright} />
 
 <style>
 	.container {

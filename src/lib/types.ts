@@ -2,7 +2,6 @@ export interface SiteConfig {
 	relay: string;
 	siteName: string;
 	siteUrl: string;
-	footerCopyright: string;
 	rssEnabled: boolean;
 	hideSidebar: boolean;
 	/** Optional allowlist. Empty = everything on the relay. */
