@@ -6,6 +6,8 @@ n23-viewer (0.5.1) resolute; urgency=medium
   * SHUTDOWN_TIMEOUT=5 so restarts do not wait for idle connections.
   * Remove leftover Next.js sources.
   * Exit promptly on shutdown (close the relay connection).
+  * GitHub-flavoured Markdown: tables, strikethrough, task lists,
+    autolinks.
 
  -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 15:43:34 +0400
 
