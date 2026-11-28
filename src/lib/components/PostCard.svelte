@@ -80,7 +80,7 @@
 
 	.image {
 		flex-shrink: 0;
-		width: 112px;
+		width: 160px;
 	}
 
 	.image img {
@@ -115,7 +115,7 @@
 
 	@media (max-width: 560px) {
 		.image {
-			width: 80px;
+			width: 104px;
 		}
 	}
 
