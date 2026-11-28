@@ -1,3 +1,10 @@
+n23-viewer (0.3.4) resolute; urgency=medium
+
+  * Show the article's author, their recent posts and tags in a sidebar
+    on article pages.
+
+ -- Duke H3 <admin@dwdc.club>  Sat, 28 Nov 2026 11:25:39 +0400
+
 n23-viewer (0.3.3) resolute; urgency=medium
 
   * Play WebTorrent magnet videos in articles (![caption](magnet:?...)).
