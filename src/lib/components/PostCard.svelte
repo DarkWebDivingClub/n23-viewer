@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Blog, Post, Profile } from '$lib/types.js';
 	import { formatDate } from '$lib/utils.js';
-	import { articleHref } from '$lib/links.js';
+	import { articleHref, authorHref, blogHref } from '$lib/links.js';
 
 	// `blog`: the blog this article is a verified member of, if any.
 	let { post, profile, blog, featured = false }: {
@@ -16,8 +16,10 @@
 	);
 </script>
 
+<!-- The title link is stretched over the whole row (clicking anywhere opens
+     the article); the author and blog links sit above it. -->
 <article class:featured>
-	<a href={articleHref(post)} class="card-link">
+	<div class="card-link">
 		{#if post.image}
 			<div class="image">
 				<img src={post.image} alt={post.cover?.alt || post.title} />
@@ -27,22 +29,22 @@
 			{#if post.tags.length > 0}
 				<span class="tag">{post.tags[0]}</span>
 			{/if}
-			<h2>{post.title}</h2>
+			<h2><a href={articleHref(post)} class="stretched">{post.title}</a></h2>
 			{#if post.summary}
 				<p class="summary">{post.summary}</p>
 			{/if}
 			<div class="meta">
 				{#if profile?.picture}
-					<img src={profile.picture} alt={authorName} class="avatar" />
+					<img src={profile.picture} alt="" class="avatar" />
 				{/if}
-				<span class="author">{authorName}</span>
+				<a href={authorHref(post.pubkey)} class="author">{authorName}</a>
 				{#if blog}
-					<span class="blog">in {blog.title}</span>
+					<span class="blog">in <a href={blogHref(blog)}>{blog.title}</a></span>
 				{/if}
 				<span class="date">{formatDate(post.publishedAt)}</span>
 			</div>
 		</div>
-	</a>
+	</div>
 </article>
 
 <style>
@@ -52,6 +54,7 @@
 	}
 
 	article {
+		position: relative;
 		background: var(--card-bg);
 		border: 1px solid var(--border);
 		border-radius: 12px;
@@ -74,8 +77,26 @@
 		text-decoration: none;
 	}
 
-	.card-link:hover {
+	h2 a {
+		color: inherit;
 		text-decoration: none;
+	}
+
+	.stretched::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+
+	.meta a {
+		position: relative;
+		z-index: 2;
+		color: var(--text-secondary);
+	}
+
+	.meta a:hover {
+		color: var(--link);
 	}
 
 	.image {

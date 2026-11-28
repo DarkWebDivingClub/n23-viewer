@@ -71,7 +71,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		const blog = await fetchBlog(relay, target.pubkey, target.d);
 		if (!blog) error(404, 'Blog not found');
 		const posts = (await fetchBlogPosts(relay, [blog])).get(blogCoord(blog)) ?? [];
-		const profiles = await fetchProfiles(relay, [blog.pubkey, ...posts.map((p) => p.pubkey)]);
+		const profiles = await fetchProfiles(relay, [...blog.authors, ...posts.map((p) => p.pubkey)]);
 		const header: HeaderInfo = { title: blog.title, subtitle: blog.summary, href: blogHref(blog) };
 		return {
 			view: 'blog' as const,
