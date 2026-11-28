@@ -94,14 +94,35 @@ const schema = {
 	...defaultSchema,
 	protocols: {
 		...defaultSchema.protocols,
-		src: [...(defaultSchema.protocols?.src ?? []), 'magnet']
+		src: [...(defaultSchema.protocols?.src ?? []), 'magnet'],
+		href: [...(defaultSchema.protocols?.href ?? []), 'nostr']
 	}
 };
+
+const NIP19_LINK = /^nostr:((?:npub|nprofile|naddr|nevent|note)1[02-9ac-hj-np-z]+)$/i;
+
+/**
+ * NIP-21/27 references (`nostr:naddr1…` etc.) become links into this
+ * viewer (`/naddr1…`), which serves every NIP-19 identifier at the root.
+ * Other `nostr:` URIs are left for the reader's Nostr client.
+ */
+function rehypeNostrLinks() {
+	function walk(node: HastNode) {
+		if (node.type === 'element' && node.tagName === 'a') {
+			const href = node.properties?.href;
+			const m = typeof href === 'string' ? NIP19_LINK.exec(href) : null;
+			if (m) node.properties!.href = `/${m[1].toLowerCase()}`;
+		}
+		node.children?.forEach(walk);
+	}
+	return (tree: HastNode) => walk(tree);
+}
 
 const processor = unified()
 	.use(remarkParse)
 	.use(remarkRehype)
 	.use(rehypeSanitize, schema)
+	.use(rehypeNostrLinks)
 	.use(rehypeMagnetVideo)
 	.use(rehypeStringify);
 
