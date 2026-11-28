@@ -94,7 +94,16 @@ export const load: PageServerLoad = async ({ params }) => {
 			if (latest && latest.id !== post.id && latest.createdAt > post.createdAt) newer = latest;
 		}
 	}
-	if (!post) error(404, 'Article not found');
+	if (!post) {
+		// Relays keep only the newest version of an addressable event, so a
+		// pinned link to a replaced version usually ends here.
+		error(
+			404,
+			target.kind === 'pinned'
+				? 'This version of the article is not on this relay. It may have been replaced by a newer version.'
+				: 'Article not found'
+		);
+	}
 
 	const [profiles, authorPosts, html, postBlogs] = await Promise.all([
 		fetchProfiles(relay, [post.pubkey]),
