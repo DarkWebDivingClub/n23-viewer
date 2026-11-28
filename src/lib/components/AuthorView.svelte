@@ -21,6 +21,7 @@
 	<title>{authorName} — {data.config.siteName}</title>
 </svelte:head>
 
+<div class="panel">
 <div class="author-page">
 	{#if data.profile}
 		<div class="profile">
@@ -49,6 +50,7 @@
 	{:else}
 		<p class="empty">No posts from this author.</p>
 	{/if}
+</div>
 </div>
 
 <style>

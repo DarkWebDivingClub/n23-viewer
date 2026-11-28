@@ -1,6 +1,11 @@
 :root {
 	--font-mono: 'DM Mono', monospace;
-	--max-width: 1440px;
+	--max-width: 1400px;
+	--gutter: 20px;
+	--sidebar-width: 300px;
+	/* Content panels; only visible when a page background is set (PAGE_BG). */
+	--panel-bg: rgba(255, 255, 255, 0.88);
+	--panel-shadow: 0 2px 4px rgba(16, 18, 30, 0.05), 0 18px 48px rgba(16, 18, 30, 0.12);
 
 	/* Light theme */
 	--bg: #ffffff;
@@ -40,6 +45,8 @@
 	--tag-text: #999999;
 	--header-bg: #000000;
 	--code-bg: #111111;
+	--panel-bg: rgba(12, 12, 14, 0.82);
+	--panel-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 48px rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -115,4 +122,29 @@ hr {
 	border: none;
 	border-top: 1px solid var(--border);
 	margin: 2em 0;
+}
+
+/* Page frame: fluid, with a gutter, capped at --max-width. */
+.frame {
+	width: min(var(--max-width), calc(100% - 2 * var(--gutter)));
+	margin-inline: auto;
+}
+
+/* Optional page background (PAGE_BG). Content sits on glass panels. */
+.page.has-bg {
+	background: var(--bg) var(--page-bg) center / cover fixed no-repeat;
+	min-height: 100vh;
+}
+
+.has-bg .panel,
+.has-bg aside section {
+	background: var(--panel-bg);
+	-webkit-backdrop-filter: blur(16px) saturate(1.2);
+	backdrop-filter: blur(16px) saturate(1.2);
+	box-shadow: var(--panel-shadow);
+	border-radius: 14px;
+}
+
+.has-bg .panel {
+	padding: clamp(1.25rem, 3vw, 2.5rem);
 }

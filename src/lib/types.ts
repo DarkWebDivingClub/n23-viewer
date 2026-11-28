@@ -4,6 +4,8 @@ export interface SiteConfig {
 	siteUrl: string;
 	rssEnabled: boolean;
 	hideSidebar: boolean;
+	/** Optional page background image URL (PAGE_BG). */
+	pageBg: string;
 	/** Optional allowlist. Empty = everything on the relay. */
 	authorPubkeys: string[];
 }

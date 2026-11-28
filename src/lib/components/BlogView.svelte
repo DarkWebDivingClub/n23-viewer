@@ -20,6 +20,7 @@
 	{/if}
 </svelte:head>
 
+<div class="panel">
 {#if data.blog.image}
 	<div class="banner"><img src={data.blog.image} alt="" /></div>
 {/if}
@@ -37,6 +38,7 @@
 {:else}
 	<p class="empty">No articles in this blog yet.</p>
 {/if}
+</div>
 
 <style>
 	.banner img {

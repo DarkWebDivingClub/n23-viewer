@@ -13,6 +13,7 @@
 	{/if}
 </svelte:head>
 
+<div class="panel">
 <h1 class="welcome">Welcome to {data.config.siteName}</h1>
 
 <section>
@@ -57,6 +58,7 @@
 		<p class="empty">No articles yet.</p>
 	{/if}
 </section>
+</div>
 
 <style>
 	.welcome {

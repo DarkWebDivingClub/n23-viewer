@@ -42,7 +42,7 @@
 </svelte:head>
 
 <div class="layout" class:with-sidebar={!data.config.hideSidebar}>
-<article>
+<article class="panel">
 	{#if data.post.image}
 		<div class="hero">
 			<img src={data.post.image} alt={data.post.title} />
@@ -105,21 +105,29 @@
 </div>
 
 <style>
+	/* Article fills the frame; the sidebar has a fixed width and stays in
+	   view while scrolling. Below 900px the sidebar drops under the article. */
 	.layout {
 		display: grid;
-		gap: 2rem;
+		gap: clamp(1.5rem, 3vw, 3rem);
 		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
 	}
 
-	@media (min-width: 768px) {
+	@media (min-width: 900px) {
 		.with-sidebar {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+		}
+
+		.with-sidebar > :global(.sidebar) {
+			position: sticky;
+			top: 5.5rem;
 		}
 	}
 
+	/* Text grows with the column, keeping lines readable. */
 	article {
-		max-width: 720px;
-		margin: 0 auto;
+		font-size: clamp(17px, 0.8rem + 0.45vw, 22px);
 	}
 
 	.hero img {
@@ -130,7 +138,7 @@
 	}
 
 	h1 {
-		font-size: 2rem;
+		font-size: clamp(1.8rem, 1.1rem + 2.2vw, 3.2rem);
 		margin-bottom: 1rem;
 	}
 
