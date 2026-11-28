@@ -133,7 +133,7 @@
 	.hero img {
 		width: 100%;
 		height: auto;
-		border-radius: 6px;
+		border-radius: 12px;
 		margin-bottom: 1.5rem;
 	}
 
@@ -182,7 +182,7 @@
 		background: var(--tag-bg);
 		color: var(--tag-text);
 		padding: 0.15rem 0.6rem;
-		border-radius: 3px;
+		border-radius: 6px;
 		font-size: 0.8rem;
 		text-decoration: none;
 	}
@@ -211,7 +211,7 @@
 		width: 100%;
 		aspect-ratio: 16 / 9;
 		background: #000;
-		border-radius: 4px;
+		border-radius: 10px;
 	}
 
 	.content :global(.magnet-status) {
@@ -230,7 +230,7 @@
 	.content :global(img) {
 		max-width: 100%;
 		height: auto;
-		border-radius: 4px;
+		border-radius: 10px;
 		margin: 1em 0;
 	}
 

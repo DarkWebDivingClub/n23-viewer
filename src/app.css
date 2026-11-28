@@ -8,7 +8,10 @@
 	--panel-shadow: 0 2px 4px rgba(16, 18, 30, 0.05), 0 18px 48px rgba(16, 18, 30, 0.12);
 
 	/* Light theme */
-	--bg: #ffffff;
+	--bg: #ececee;
+	--panel: #ffffff;
+	--panel-border: #dcdce0;
+	--radius: 16px;
 	--bg-secondary: #f5f5f5;
 	--text: #333333;
 	--text-secondary: #555555;
@@ -28,7 +31,9 @@
 }
 
 [data-theme='dark'] {
-	--bg: #000000;
+	--bg: #161618;
+	--panel: #000000;
+	--panel-border: #26262a;
 	--bg-secondary: #111111;
 	--text: #b0b0b0;
 	--text-secondary: #a0a0a0;
@@ -130,7 +135,20 @@ hr {
 	margin-inline: auto;
 }
 
-/* Optional page background (PAGE_BG). Content sits on glass panels. */
+/* Content sits on panels: black on a dark grey page (light theme: white on
+   light grey), with rounded corners. */
+.panel,
+aside section {
+	background: var(--panel);
+	border: 1px solid var(--panel-border);
+	border-radius: var(--radius);
+}
+
+.panel {
+	padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+/* Optional page background (PAGE_BG): panels turn to frosted glass. */
 .page.has-bg {
 	background: var(--bg) var(--page-bg) center / cover fixed no-repeat;
 	min-height: 100vh;
@@ -139,12 +157,8 @@ hr {
 .has-bg .panel,
 .has-bg aside section {
 	background: var(--panel-bg);
+	border-color: transparent;
 	-webkit-backdrop-filter: blur(16px) saturate(1.2);
 	backdrop-filter: blur(16px) saturate(1.2);
 	box-shadow: var(--panel-shadow);
-	border-radius: 14px;
-}
-
-.has-bg .panel {
-	padding: clamp(1.25rem, 3vw, 2.5rem);
 }

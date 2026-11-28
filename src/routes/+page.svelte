@@ -89,7 +89,7 @@
 		gap: 1rem;
 		padding: 0.75rem 1rem;
 		border: 1px solid var(--border);
-		border-radius: 6px;
+		border-radius: 12px;
 		background: var(--card-bg);
 		color: inherit;
 		text-decoration: none;
